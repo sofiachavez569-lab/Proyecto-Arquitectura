@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang = "es">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <title> Proyecto | Arquitectura de Computadoras</title>
+
+        <link href = "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel = "stylesheet">
+        <link rel = "stylesheet" href = "assets/css/estilos.css">
+
+    </head>
+    <body>
+
+        <!-- Menu de Navegacion Superior --> 
+         <header>
+            <div class = "logo"> Arq. De Computadoras </div>
+            <nav>
+                <ul>
+                    <li><a href = "index.html" class = "active"> Inicio </a></li>
+                    <li><a href = "#unidades"> Unidades </a></li>
+                    <li><a href = "#practicas"> Prácticas </a></li>
+                </ul>
+            </nav>
+         </header>
+
+         <!-- Seccion de Bienvenida -->
+          <section class = "hero">
+            <div class = "hero-content">
+                <h1> Arquitectura de computadoras </h1>
+                <p class = "subtitle"> Proyecto Final. Semestre Agosto - Diciembre 2026 </p>
+                <p class = "description"> 
+                    Sitio web académico creado para documentar la teoría de las unidades y
+                    el desarrollo de las prácticas de laboratorio.
+                </p>
+
+                <div class = "btn-container">
+                    <a href = "#unidades" class = "btn btn-primary"> Ver Unidades </a>
+                    <a href = "#practicas" class = "btn btn-secondary"> Ver Prácticas </a>
+                </div>
+            </div>
+          </section>
+
+          <!-- Contenedor Principal de Unidades y Practicas -->
+           <main class = "container">
+
+            <!-- Seccion unidades -->
+             <section class = "section-group" id = "unidades">
+                <h2> Unidades de la Materia </h2>
+                <div class = "grid">
+                    <div class = "card">
+                        <h3> Unidad 1 </h3>
+                        <p> Arquitecturas de Computo </p>
+                        <a href = "unidades/unidad1.html" class = "card-link"> Leer Teoría &rarr; </a>
+                    </div>
+
+                    <div class = "card">
+                        <h3> Unidad 2 </h3>
+                        <p> Estructura y Funcionamiento de la unidad central de procesamiento </p>
+                        <a href = "unidades/unidad2.html" class = "card-link"> Leer Teoría &rarr; </a>
+                    </div>
+
+                    <div class = "card">
+                        <h3> Unidad 3 </h3>
+                        <p> Arquitectura de Computadoras </p>
+                        <a href = "unidades/unidad3.html" class = "card-link"> Leer Teoría &rarr; </a>
+                    </div>
+                </div>
+             </section>
+
+             <!-- Seccion Practicas -->
+                <section class = "section-group" id = "practicas">
+                    <h2> Prácticas de Laboratorio </h2>
+                    <div class = "grid">
+                        <div class = "card practice-card">
+                            <h3> Práctica 1 </h3>
+                            <p> Reporte de la Práctica1. Haga clic para abrir el archivo. </p>
+                            <a href = "practicas/Practica 1.pdf" target = "_blank" class = "card-link"> Abrir PDF &rarr; </a>
+                        </div>
+
+                        <div class = "card practice-card">
+                            <h3> Práctica 2 </h3>
+                            <p> Reporte de la Práctica 2. Haga clic para abrir el archivo. </p>
+                            <a href = "practicas/Practica 2.pdf" target = "_blank" class = "card-link"> Abrid PDF &rarr; </a>
+                        </div>
+                    </div>
+                </section>
+              </main>
+
+              <!-- Pie de página -->
+               <footer>
+                <p> Desarrollado con fines educativos. Ingeniería en Sistemas Computacionales 2026 </p>
+               </footer>
+           </main>
+    </body>
+</html>

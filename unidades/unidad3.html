@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang = "es">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <title> Unidad 2 | Arquitectura de Computos </title>
+        <link href = "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel = "stylesheet">
+        <link rel = "stylesheet" href = "../assets/css/estilos.css">
+
+         <style>
+            .unit-layout {
+                max-width: 1200px;
+                margin: 2rem auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+            }
+
+            /* Menu lateral de navegacion interna */
+            .sidebar-index {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid var(--border-color);
+                position: sticky;
+                top: 90px;
+
+                /* --- NUEVOS CAMBIOS PARA EL SCROLL --- */
+                max-height: calc(100vh - 120px);   /* Evita que sea más alto que la pantalla */
+                overflow-y: auto;                  /* Muestra la barra de desplazamiento si es necesario */
+
+                height: fit-content;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            }
+
+            /* Personalizar la barra de desplazamiento para que se vea estetica */ 
+            .sidebar-index::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .sidebar-index::-webkit-scrollbar-thumb {
+                background-color: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            .sidebar-index h3 {
+                font-size: 1rem;
+                color: #2d3748;
+                margin-bottom: 1rem;
+                border-bottom: 2px solid #e2e8f0;
+                padding-bottom: 0.5rem;
+            }
+
+            .sidebar-index ul {
+                list-style: none;
+            }
+
+            .sidebar-index li {
+                margin-bottom: 0.6rem;
+            }
+
+            .sidebar-index a {
+                text-decoration: none;
+                color: #4a5568;
+                font-size: 0.88rem;
+                transition: color 0.2s; 
+            }
+
+            .sidebar-index a:hover {
+                color: #4a6fa5;
+                font-weight: 500;
+            }
+
+            /* Estilo para los subtemas normales (primer nivel) */
+            .sidebar-index .sub-item {
+                padding-left: 1rem;
+                font-size: 0.82rem;
+            }
+
+            /* Contenido principal de la teoria */
+            .theory-content {
+                background: white;
+                padding: 3rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+                border: 1px solid var(--border-color);
+            }
+
+            .theory-content h1 {
+                color: #2d3748;
+                margin-bottom: 0.5rem;
+                font-size: 2rem;
+            }
+
+            .objective {
+                background-color: #f0f4f8;
+                padding: 1rem 1.5rem;
+                border-left: 4px solid #8faadc;
+                border-radius: 0 8px 8px 0;
+                margin-bottom: 2rem;
+                color: #4a5568;
+                font-size: 0.95rem;
+            }
+
+            .theory-content h2 {
+                color: #3b5998;
+                margin-top: 2.5rem;
+                margin-bottom: 1rem;
+                font-size: 1.35rem;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 0.4rem;
+            }
+
+            .theory-content h3 {
+                color: #3b3748;
+                margin-top: 1.5rem;
+                margin-bottom: 0.6rem;
+                font-size: 1.1rem;
+            }
+
+            .theory-content p, .theory-content li {
+                color: #4a5568;
+                margin-bottom: 0.8rem;
+                line-height: 1.7;
+                font-size: 0.95rem;
+            }
+
+            .theory-content ul {
+                margin-left: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin-bottom: 1.5rem;
+                color: #4a6fa5;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            /* Estilos para contenedores de diagramas ilustrativos */
+            .diagram-container {
+                background-color: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 1rem;
+                margin: 1.5rem 0;
+                text-align: center;
+            }
+
+            .diagram-container img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 6px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .diagram-container figcaption {
+                margin-top: 0.75rem;
+                font-size: 0.85rem;
+                color: #4a5568;
+                font-style: italic;
+            }
+         </style>
+    </head>
+    
+    <body>
+
+        <header>
+            <div class = "logo"> Arq. de Computadoras </div>
+            <nav>
+                <ul>
+                    <li><a href = "../index.html"> Inicio </a></li>
+                    <li><a href = "unidad3.html" class = "active"> Unidad 3 </a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class = "unit-layout">
+            <!-- Indice lateral -->
+             <aside class = "sidebar-index">
+                <h3> Contenido de Unidad 3 </h3>
+                <ul class = "sidebar-menu">
+
+                    <!-- SECCIÓN 3.1 -->
+                    <li><a href = "#3-1" class = "menu-main"> 3.1 Chip Set </a>
+                        <ul>
+                            <li><a href = "#3-1-1" class = "menu-sub1"> 3.1.1 Unidad Central de Movimiento </a></li>
+                            <li><a href = "#3-1-2" class = "menu-sub1"> 3.1.2 Controlador de bus </a></li>
+                            <li><a href = "#3-1-3" class = "menu-sub1"> 3.1.3 Puertos de entrada salida E/S </a></li>
+                            <li><a href = "#3-1-4" class = "menu-sub1"> 3.1.4 Controlador de interrupciones </a></li>
+                            <li><a href = "#3-1-5" class = "menu-sub1"> 3.1.5 Controlador de acceso directo a memoria (DMA) </a></li>
+                            <li><a href = "#3-1-6" class = "menu-sub1"> 3.1.6 Circuitos de temporización </a></li>
+                            <li><a href = "#3-1-7" class = "menu-sub1"> 3.1.7 Circuitos de control </a></li>
+                            <li><a href = "#3-1-8" class = "menu-sub1"> 3.1.8 Controles de video </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 3.2 -->
+                    <li><a href = "#3-2" class = "menu-main"> 3.2 Aplicaciones </a>
+                        <ul>
+                            <li><a href = "#3-2-1" class = "menu-sub1"> 3.2.1 Entrada/Salida </a></li>
+                            <li><a href = "#3-2-2" class = "menu-sub1"> 3.2.2 Almacenamiento </a></li>
+                            <li><a href = "#3-2-3" class = "menu-sub1"> 3.2.3 Fuentes de alimentación </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 3.3 -->
+                    <li><a href = "#3-3" class = "menu-main"> 3.3 Ambientes de servicio </a>
+                        <ul>
+                            <li><a href = "#3-3-1" class = "menu-sub1"> 3.3.1 Negocios </a></li>
+                            <li><a href = "#3-3-2" class = "menu-sub1"> 3.3.2 Industria </a></li>
+                            <li><a href = "#3-3-3" class = "menu-sub1"> 3.3.3 Comercio electrónica </a></li>
+                        </ul>
+                    </li>
+                </ul>
+             </aside>
+
+             <!-- Contenido teorico -->
+              <main class = "theory-content">
+                <a href = "../index.html" class = "back-link"> &larr; Volver al Inicio </a>
+
+                <h1> Unidad 3. Arquitectura de Computadoras </h1>
+                <div class = "objective">
+                    <strong> Objetivo de la unidad: </strong> 
+                </div>
+
+                <!-- 3.1 -->
+                <section id = "3-1">
+                        <h2> 3.1 Chip Set </h2>
+                        <div class = "content-card">
+                            <p> El <strong style = "color: #3e5fa6;"> chip set </strong> es el centro de comunicaciones 
+                            de la plca base de un ordenador, el que controla y organiza los datos entre el procesador y el 
+                            resto de componentes, como: 
+                            </p>
+                            
+                            <ul class = "custom-bullet-list"> 
+                                <li> Discos duros </li>
+                                <li> Discos SSD </li>
+                                <li> Memoria RAM </li>
+                                <li> Tarjetas gráficas </li>
+                                <li> Puertos USB </li>
+                                <li> Monitor </li>
+                                <li> Teclado </li>
+                                <li> Ratón </li>
+                            </ul>
+
+                            <p>
+                                Puedes imaginarlo como un controlador de tráfico: organiza, prioriza y encamina los 
+                                datos para que nada choque y todo llegue a tiempo.
+                            </p>
+
+                            <div class = "section-tag-blue"> Más alla de mover datos, el chipset determina compatibilidades: </div>
+                            <p> 
+                                Si una CPU o una memoria no pueden hablar "el mismo idioma" con el chipset, no habrá comunicación 
+                                posible, por lo que esas piezas no funcionarán o lo harán con limitaciones.
+                            </p>
+
+                            <p>
+                                Tampoco hay qeu confundir el chipset con la CPU. La CPU ejecuta instrucciones y realiza cálculos, 
+                                el chipset, en cambio, coordina las comunicaciones y las E/S entre los distintos dispositivos, 
+                                incluida la propia CPU. Si la CPU es el cerebro, el chipset sería la misma nervioso que distribuye
+                                señales por todo el sistema.
+                            </p>
+                        </div>
+                </section>
+
+                <!-- 3.1.1 -->
+                 <section id = "3-1-1">
+                    <h2> 3.1.1 Unidad Central de Procesamiento (CPU) </h2>
+                    <div class = "content-card">
+                        <p>
+                            La <strong style = "color: #3e5fa6;"> CPU </strong> no se conecta directamente a la 
+                            mayoría de los componentes, sino que utiliza el chipset como puente de comunicación.
+                        </p>
+
+                        <div class = "section-tag-blue"> Función: </div>
+                        <ul class = "custom-bullet-list">
+                            <p>
+                                Procesa las instrucciones y se apoya en el chipset para enviar y recibir datos hacia/desde 
+                                la memoria y los periféricos.
+                            </p>
+                        </ul>
+
+                        <div class = "section-tag-blue"> Evolución: </div>
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Tradicional: </strong></li>
+                            <p>
+                                La CPU se comunicaba con la RAM y video, este a su vez con los periféricos 
+                                y el disco.
+                            </p>
+
+                            <li><strong> Moderna: </strong></li>
+                            <p>
+                                La CPU ya integra el controlador de memoria y líneas de PCIe principales, se 
+                                conecta al chipset (PCH/FCH) mediante un enlace punto a punto de alta velocidad 
+                                para manejar la Entrada/Salida. 
+                            </p>
+                        </ul>
+
+                        <div class = "section-tag-blue"> Coordinación: </div>
+                        <ul class = "custom-bullet-list"> 
+                            <p>
+                                Recibe las señales de reloj del chipset y envía las direcciones de memoria y control 
+                                para que este las rutee al destino correcto.
+                            </p>
+                        </ul>
+
+                        <div class = "section-tag-blue"> 1. Componentes Internos de la CPU </div>
+                        <p>
+                            Para entender cómo procesa las instrucciones, es clave mencionar sus tres unidades principales:
+                        </p>
+
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Unidad de Control (CU): </strong></li>
+                            <p>
+                                Coordina y dirige las operaciones de todo el sistema, busca las instrucciones en la memoria, 
+                                las decodifica y envía señales de control a los demás componentes.
+                            </p>
+
+                            <li><strong> Unidad Aritmético-Lógica (ALU): </strong></li>
+                            <p>
+                                Realiza las operaciones matemáticas (sumas, restas) y lógicas (comparaciones AND, OR, NOT).
+                            </p>
+
+                            <li><strong> Registros de Memoria: </strong></li>
+                            <p>
+                                Pequeños espacios de almacenamiento ultrarápidos dentro del propio chip para guardar datos 
+                                e instrucciones temporales en uso inmediato.
+                            </p>
+                        </ul>
+
+                        <div class = "section-tag-blue"> 2. Niveles de Memoria Caché (L1, L2, L3) </div>
+                        <p>
+                            La CPU requiere acceso ultrarápido a los datos para no quedar en espera de la memoria 
+                            RAM.
+                        </p>
+
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Caché L1: </strong></li>
+                            <p>
+                                La más rápida y de menor tamaño, ubicada dentro de cada núcleo.
+                            </p>
+
+                            <li><strong> Caché L2: </strong></li>
+                            <p>
+                                Ligeramente más lenta que la L1 pero de mayor capacidad, actúa como respaldo
+                                secundario de cada núcleo.
+                            </p>
+
+                            <li><strong> Caché L3: </strong></li>
+                            <p>
+                                Memoria compartida entre todos los núcleos del procesador, encargada de acelerar la 
+                                comunicación entre ellos y reducir las peticiones directas a la RAM.
+                            </p>
+                        </ul>
+
+                        <div class = "section-tag-blue"> 3. Evolución de la Arquitectura: Chipset Tradicional vs Moderno </div>
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Esquema Tradicional (Northbridge/Southbridge): </strong></li>
+                            <ul style = "margin-top: 5px;">
+                                <li> Northbridge (Puente Norte): Conectaba directamente la CPU con la memoria 
+                                RAM y la tarjeta de video (PCIe/AGP) por su alta velocidad. </li>
+
+                                <li> Southbridge (Puente Sur): Gestionaba los periféricos lentos (discos duros, 
+                                    USB, audio, red, BIOS) y se comunicaba con la CPU a tráves del Northbridge. </li>
+                            </ul>
+
+                            <li><strong> Esquema Moderno (System Agent/SoC): </strong></li>
+                            <ul style = "margin-top: 5px;">
+                                <li> El puente norte desaparece al integrarse directamente en el die o empaque de 
+                                    la CPU (controlador de memoria DDR y líneas PCIe de alta velocidad). </li>
+
+                                <li> El puente sur evoluciona al PCH o FCH, conectado a la CPU por enlaces punto 
+                                    a punto de alta velocidad (como DMI o UMI).</li>
+                            </ul>
+                        </ul>
+
+                        <div class = "section-tag-blue"> 4. Conceptos Clave de Reendimiento </div>
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Núcleos e Hilos (Cores & Threads): </strong></li>
+                            <ul style = "margin-top: 5px;">
+                                <li> Núcleo físico: Unidad de procesamiento independiente dentro de la CPU. </li>
+                                <li> Multihilo (Hyper-Threading/SMT): Tecnología que permite a un solo núcleo físico 
+                                    ejecutar dos hilos de procesamiento simúltaneamente. </li>
+                            </ul>
+
+                            <li><strong> Frecuencia de reloj (GHz): </strong> Determina la cantidad de ciclos de 
+                            reloj que la CPU puede realizar por segundo. </li>
+
+                            <li><strong> IPC (Instrucciones Por Ciclo): </strong> Mide la eficiencia de la arquitectura 
+                            de la CPU independientemente de los GHz.</li>
+                        </ul>
+                    </div>
+                 </section>
+
+                 <!-- 3.1.2 -->
+                  <section id = "3-1-2">
+                    <h2> 3.1.2 Controlador de bus </h2>
+                    <div class = "content-card">
+                        <div class = "section-tag-blue"> ¿Qué es y qué hace? </div>
+                        <p>
+                            Idea principal: Un bus es el camino por donde viajan los datos entre los componentes.
+                            El <strong style = "color: #3e5fa6;"> controlador de bus </strong> es el que organiza 
+                            todo ese tráfico.
+                        </p>
+
+                        <div class = "section-tag-blue"> Funciones principales: </div>
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Arbitraje: </strong></li>
+                            <p> Decide que dispositivo usa el bus cuando varios lo piden al mismo tiempo. </p>
+
+                            <li><strong> Control de acceso: </strong></li>
+                            <p> Da permiso o lo niega, para que no haya choques de datos. </p>
+
+                            <li><strong> Sincronización: </strong></li>
+                            <p> Hace que dispositivos de distinta velocidad se entiendan. </p>
+
+                            <li><strong> Traducción entre buses: </strong></li>
+                            <p> Conecta buses de diferente ancho o velocidad (por ejemplo, el bus de 
+                                la memoria RAM con el de un puerto USB). 
+                            </p>
+                            
+                            <li><strong> Manejo de señales: </strong></li>
+                            <p> Manda las órdenes de lectura, escritura y reloj. </p>
+                        </ul>
+
+                        <div class = "section-tag-blue"> Conceptos clave: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Maestro (bus master): El que manda y empieza la comunicación, por 
+                                ejemplo el CPU.
+                            </li>
+
+                            <li> Esclavo: El que corresponde a lo que le piden, por ejemplo la memoria. </li>
+                        </ul>
+
+                        <div class = "section-tag-blue"> Métodos de arbitraje: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> En cadena (daisy chain). </li>
+                            <li> Por consulta (polling). </li>
+                            <li> Por petición independiente. </li>
+                        </ul>
+
+                        <div class = "section-tag-blue"> Tipos de bus, características y ejemplos </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Los 3 buses del sistema: </li>
+                            <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                                <li><strong> Bus de datos: </strong> Transporta la información. Va en dos sentidos 
+                                (lee y escribe). </li>
+
+                                <li><strong> Bus de direcciones: </strong> Dice en qué lugar de la memoria o de qué 
+                                dispositivo se va a leer o escribir. Va en un solo sentido, del CPU hacia afuera. </li>
+
+                                <li><strong> Bus de control: </strong> Manda las señales de coordinación (leer, 
+                                escribir, reloj, interrupciones). </li>
+                            </ol>
+
+                            <li> El ancho del bus importa. Con un bus de direcciones de 32 bits se pueden 
+                                direccionar 4 GB de memoria. Con 64 bits el límite es enorme. 
+                            </li>
+
+                            <li> Tipos según su forma de transmitir: </li>
+                            <ul style = "margin-top: 5px;">
+                                <li> Paralelo: Manda varios bits a la vez (el PCI antiguo). </li>
+                                <li> Serie: Manda bit por bit, pero a mucha velocidad (PCI Express, USB, SATA). </li>
+                            </ul>
+                        </ul>
+                    </div>
+                  </section>
+
+                  <!-- 3.1.3 -->
+                   <section id = "3-1-3">
+                    <h2> 3.1.3 Puertos y Puertas de Entrada/Salida </h2>
+                    <div class = "content-card">
+                        <div class = "section-tag-blue"> ¿Qué es la E/S? </div>
+                        <p> Son las interfaces físicas y lógicas que permiten la transferencia de datos entre el 
+                            procesador CPU/memoria y los dispositivos periféricos (teclado, disco duro, etc).
+                        </p>
+
+                        <div class = "section-tag-blue"> Función principal: </div>
+                        <p>
+                            Actuar como puente y traducir la información entre el bus del sistema y los controladores
+                            de los periféricos.
+                        </p>
+                        
+                        <div class = "section-tag-blue"> Tipos principales: </div>
+                    </div>
+                   </section>

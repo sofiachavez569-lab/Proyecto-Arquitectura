@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang = "es">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <title> Unidad 1 | Arquitectura de Computos </title>
+        <link href = "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel = "stylesheet">
+        <link rel = "stylesheet" href = "../assets/css/estilos.css">
+
+         <style>
+            .unit-layout {
+                max-width: 1200px;
+                margin: 2rem auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+            }
+
+            /* Menu lateral de navegacion interna */
+            .sidebar-index {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid var(--border-color);
+                position: sticky;
+                top: 90px;
+
+                /* --- NUEVOS CAMBIOS PARA EL SCROLL --- */
+                max-height: calc(100vh - 120px);   /* Evita que sea más alto que la pantalla */
+                overflow-y: auto;                  /* Muestra la barra de desplazamiento si es necesario */
+
+                height: fit-content;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            }
+
+            /* Personalizar la barra de desplazamiento para que se vea estetica */ 
+            .sidebar-index::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .sidebar-index::-webkit-scrollbar-thumb {
+                background-color: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            .sidebar-index h3 {
+                font-size: 1rem;
+                color: #2d3748;
+                margin-bottom: 1rem;
+                border-bottom: 2px solid #e2e8f0;
+                padding-bottom: 0.5rem;
+            }
+
+            .sidebar-index ul {
+                list-style: none;
+            }
+
+            .sidebar-index li {
+                margin-bottom: 0.6rem;
+            }
+
+            .sidebar-index a {
+                text-decoration: none;
+                color: #4a5568;
+                font-size: 0.88rem;
+                transition: color 0.2s; 
+            }
+
+            .sidebar-index a:hover {
+                color: #4a6fa5;
+                font-weight: 500;
+            }
+
+            /* Estilo para los subtemas normales (primer nivel) */
+            .sidebar-index .sub-item {
+                padding-left: 1rem;
+                font-size: 0.82rem;
+            }
+
+            /* Contenido principal de la teoria */
+            .theory-content {
+                background: white;
+                padding: 3rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+                border: 1px solid var(--border-color);
+            }
+
+            .theory-content h1 {
+                color: #2d3748;
+                margin-bottom: 0.5rem;
+                font-size: 2rem;
+            }
+
+            .objective {
+                background-color: #f0f4f8;
+                padding: 1rem 1.5rem;
+                border-left: 4px solid #8faadc;
+                border-radius: 0 8px 8px 0;
+                margin-bottom: 2rem;
+                color: #4a5568;
+                font-size: 0.95rem;
+            }
+
+            .theory-content h2 {
+                color: #3b5998;
+                margin-top: 2.5rem;
+                margin-bottom: 1rem;
+                font-size: 1.35rem;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 0.4rem;
+            }
+
+            .theory-content h3 {
+                color: #3b3748;
+                margin-top: 1.5rem;
+                margin-bottom: 0.6rem;
+                font-size: 1.1rem;
+            }
+
+            .theory-content p, .theory-content li {
+                color: #4a5568;
+                margin-bottom: 0.8rem;
+                line-height: 1.7;
+                font-size: 0.95rem;
+            }
+
+            .theory-content ul {
+                margin-left: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin-bottom: 1.5rem;
+                color: #4a6fa5;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            /* Estilos para contenedores de diagramas ilustrativos */
+            .diagram-container {
+                background-color: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 1rem;
+                margin: 1.5rem 0;
+                text-align: center;
+            }
+
+            .diagram-container img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 6px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .diagram-container figcaption {
+                margin-top: 0.75rem;
+                font-size: 0.85rem;
+                color: #4a5568;
+                font-style: italic;
+            }
+         </style>
+    </head>
+    
+    <body>
+
+        <header>
+            <div class = "logo"> Arq. de Computadoras </div>
+            <nav>
+                <ul>
+                    <li><a href = "../index.html"> Inicio </a></li>
+                    <li><a href = "unidad1.html" class = "active"> Unidad 1 </a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class = "unit-layout">
+            <!-- Indice lateral -->
+             <aside class = "sidebar-index">
+                <h3> Contenido de Unidad 1 </h3>
+                <ul class = "sidebar-menu">
+
+                    <!-- SECCIÓN 1.1 -->
+                    <li><a href = "#1-1" class = "menu-main"> 1.1 Modelos de Arquitectura de Computo </a>
+                        <ul>
+                            <li><a href = "#1-1-1" class = "menu-sub1"> 1.1.1 Arquitecturas Clásicas </a></li>
+                            <li><a href = "#1-1-2" class = "menu-sub1"> 1.1.2 Arquitecturas Segmentadas </a></li>
+                            <li><a href = "#1-1-2" class = "menu-sub1"> 1.1.3 Arquitecturas de Multiprocesamiento </a></li>
+                        </ul>
+                    </li> 
+
+                    <!-- SECCIÓN 1.2 -->
+                    <li><a href = "#1-2" class = "menu-main"> 1.2 Análisis de los Componentes </a>
+                        <ul>
+                             <!-- 1.2.1 Procesador -->
+                             <li><a href = "#1-2-1" class = "menu-sub1"> 1.2.1 Arquitecturas </a>
+                                <ul>
+                                    <li><a href = "#1-2-1-1" class = "menu-sub2"> 1.2.1.1 Unidad Central de Procesamiento </a></li>
+                                    <li><a href = "#1-2-1-2" class = "menu-sub2"> 1.2.1.2 Unidad Aritmética Lógica </a></li>
+                                    <li><a href = "#1-2-1-3" class = "menu-sub2"> 1.2.1.3 Registros </a></li>
+                                    <li><a href = "#1-2-1-4" class = "menu-sub2"> 1.2.1.4 Buses </a></li>
+                                </ul>
+                             </li>
+
+                             <!-- 1.2.2 Memoria -->
+                             <li><a href = "#1-2-2" class = "menu-sub1"> 1.2.2 Memoria </a>
+                                <ul>
+                                    <li><a href = "#1-2-2-2" class = "menu-sub2"> 1.2.2.2 Memoria principal </a></li>
+                                    <li><a href = "#1-2-2-3" class = "menu-sub2"> 1.2.2.3 Memoria caché </a></li>
+                                </ul>
+                             </li>
+
+                             <!-- 1.2.3 Manejo de E/S -->
+                              <li><a href = "#1-2-3" class = "menu-sub1"> 1.2.3 Manejo de la Entrada/Salida </a>
+                                <ul>
+                                    <li><a href = "#1-2-3-1" class = "menu-sub2"> 1.2.3.1 Módulos de entrada/salida </a></li>
+                                    <li><a href = "#1-2-3-2" class = "menu-sub2"> 1.2.3.2 Entrada/Salida programada </a></li>
+                                    <li><a href = "#1-2-3-3" class = "menu-sub2"> 1.2.3.3 Entrada/Salida mediante interrupciones </a></li>
+                                    <li><a href = "#1-2-3-4" class = "menu-sub2"> 1.2.3.4 Acceso directo a memoria </a></li>
+                                </ul>
+                              </li>
+
+                              <!-- 1.2.4 Buses -->
+                               <li><a href = "#1-2-4" class = "menu-sub1"> 1.2.4 Buses </a>
+                                <ul>
+                                    <li><a href = "#1-2-4-1" class = "menu-sub2"> 1.2.4.1 Tipos de buses </a></li>
+                                    <li><a href = "#1-2-4-2" class = "menu-sub2"> 1.2.4.2 Estructura de los buses </a></li>
+                                    <li><a href = "#1-2-4-3" class = "menu-sub2"> 1.2.4.3 Jerarquía de buses </a></li>
+                                </ul>
+                               </li>
+
+                               <!-- 1.2.5 Interrupciones -->
+                                <li><a href = "#1-2-5" class = "menu-sub1"> 1.2.5 Interrupciones </a></li>
+                        </ul>
+                    </li>
+                </ul>
+             </aside>
+
+             <!-- Contenido teorico -->
+              <main class = "theory-content">
+                <a href = "../index.html" class = "back-link"> &larr; Volver al Inicio </a>
+
+                <h1> Unidad 1. Arquitectura de Computos </h1>
+                <div class = "objective">
+                    <strong> Objetivo de la unidad: </strong> Comprender la organización, modelos clásicos, segmentados, 
+                    de multiprocesamiento, así como el análisis detallado de los componentes de hardware.
+                </div>
+
+                <!-- 1.1 -->
+                <section id = "1-1">
+                        <h2> 1.1 Modelos de Arquitectura de Cómputo </h2>
+                        <div class = "definition-box">
+                            <p><strong> ¿Qué son? </strong></p>
+                            <p>Las <strong style = "color: #3b5998"> arquitecturas de cómputo </strong> son la forma en que se organizan y 
+                                relacionan los componentes de una computadora para procesar información. </p>
+                        </div>
+
+                        <div class = "content-card">
+                            <h3> Tipos de arquitecturas: </h3>
+                            <ol style = "padding-left: 1.5rem; margin-top: 0.5rem;">
+                                <li style = "margin-bottom: 12px;">
+                                    <strong> Arquitecturas Clásicas: </strong>
+                                    <ul style = "margin-top: 5px;">
+                                        <li> Utilizan principalmente un procesador. </li>
+                                        <li> Las instrucciones se ejecutan de manera secuencial. </li>
+                                        <li> Son sencillas y fueron la base de muchas computadoras actuales. </li>
+                                    </ul>
+                                </li>
+                                <li style = "margin-bottom: 12px;">
+                                    <strong> Arquitecturas Segmentadas: </strong>
+                                    <ul style = "margin-top: 5px;">
+                                        <li> Dividen la ejecución de instrucciones en varias etapas. </li>
+                                        <li> Permiten trabajar con diferentes instrucciones al mismo tiempo. </li>
+                                        <li> Buscan aumentar la velocidad de procesamiento. </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong> Arquitecturas de Multiprocesamiento: </strong>
+                                    <ul style = "margin-top: 5px;">
+                                        <li> Uilizan dos o más procesadores. </li>
+                                        <li> Permiten realizar varias tareas simultáneamente. </li>
+                                        <li> Mejoran el rendimiento cuando se necesitan ejecutar muchos procesos. </li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                </section>
+
+                <!-- 1.1.1 -->
+                 <section id = "1-1-1">
+                    <h2> 1.1.1 Arquitecturas Clásicas </h2>
+                    <div class = "content-card">
+                        <p> Las <strong style = "color: #3b5998;"> arquitecturas clásicas </strong> corresponden a los modelos tradicionales 
+                        utilizados para organizar los principales componentes de una computadora. </p>
+                        
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 1/arquitecturas-clasicas.jpg" alt = "Diagrama comparativo Von Neumann vs Harvard">
+                            <figcaption> Figura 1.1: Comparación conceptual entre Arquitecturas Von Neumann vs Harvard. </figcaption>
+                        </div>
+
+                        <p> Entre las más representativas se encuentran: </p>
+
+                        <h3> Arquitectura Von Neumann </h3>
+                        <p> Fue propuesta por John Von Neumann y se caracteriza porque los datos y las 
+                            instrucciones se almacenan en una misma memoria.
+                        </p>
+                    
+                        <div class = "section-tag"> Sus principales componentes son: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Unidad Central de Procesamiento (CPU) </li>
+                            <li> Memoria </li>
+                            <li> Dispositivos de entrada </li>
+                            <li> Dispositivos de salida </li>
+                            <li> Buses de comunicación </li>
+                        </ul>
+
+                        <div class = "section-tag"> Funcionamiento: </div>
+                        <p> El procesador realiza principalmente tres etapas: </p>
+                        <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                            <li style = "margin-bottom: 8px;"><strong> Búsqueda: </strong> Obtiene la instrucción de la memoria. </li>
+                            <li style = "margin-bottom: 8px;"><strong> Decodificación: </strong> Interpreta la instrucción. </li>
+                            <li><strong> Ejecución: </strong> Realiza la operación indicada. </li>
+                        </ol>
+                
+                        <div class = "section-tag"> Ventaja: </div> 
+                            <ul class = "custom-bullet-list">
+                                <li> Presenta una estructura sencilla y flexible. </li>
+                            </ul>
+
+                        <div class = "section-tag"> Desventaja: </div> 
+                            <ul class = "custom-bullet-list">
+                                <li> El acceso compartido entre datos e instrucciones puede 
+                                generar un cuello de botella, limitando el rendimiento.</li>
+                            </ul> 
+                        </p>
+                    </div>
+
+                    <div class = "content-card">
+                        <h3> Arquitectura Harvard </h3>
+                        <p> La <strong style = "color: #3b5998;"> Arquitectura Harvard </strong> se diferencia de Von Neumann porque utiliza memorias independientes
+                            para las instrucciones y los datos.
+                        </p>
+                    
+                        <p> Esto permite que el procesador pueda accesar a ambos de manera independiente. </p>
+                        <div class = "section-tag"> Características: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Memoria para instrucciones </li>
+                            <li> Memoria para datos </li>
+                            <li> Buses independientes </li>
+                            <li> Permite realizar accesos simultáneos </li>
+                        </ul>
+
+                        <div class = "section-tag"> Ventaja: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Puede mejorar el rendimiento al permitir el acceso independiente a 
+                                 instrucciones y datos.
+                            </li>
+                        </ul>
+                        
+                        <div class = "section-tag"> Desventaja: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Su diseño y administración son más complejos. </li>
+                        </ul>
+                    </div>
+                 </section>
+
+                 <!-- 1.1.2 -->
+                  <section id = "1-1-2">
+                    <h2> 1.1.2 Arquitecturas Segmentadas </h2>
+                    <div class = "content-card">
+                        <p> Las <strong style = "color: #3b5998;"> arquitecturas segmentadas, </strong> también conocidas como pipeline, divide la ejecución de 
+                            una instrucción en difrentes etapas.
+                        </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 1/arquitectura-segmentada.jpg" alt = "Diagrama de segmentación Pipeline">
+                            <figcaption> Figura 1.2: Analogía ilustrativa del funcionamiento Pipeline vs ejecución secuencial. </figcaption>
+                        </div>
+
+                        <p> Mientras una instrucción se encuentra en una etapa, otra puede estar siendo procesada en una 
+                            etapa diferente.
+                        </p>
+
+                        <div class = "section-tag"> Etapas comunes: </div>
+                        <p> Un procesador puede utilizar etapas como: </p>
+                        <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                            <li style = "margin-bottom: 8px;"><strong> Fetch: </strong> Búsqueda de la instrucción. </li>
+                            <li style = "margin-bottom: 8px;"><strong> Decode: </strong> Decodificación de la instrucción. </li>
+                            <li style = "margin-bottom: 8px;"><strong> Execute: </strong> Ejecución de la operación. </li>
+                            <li style = "margin-bottom: 8px;"><strong> Memory: </strong> Acceso a memoria. </li>
+                            <li><strong> Write Back: </strong> Almacenamiento del resultado. </li>
+                        </ol>
+
+                        <div class = "section-tag"> Objetivo: </div>
+                        <p> El propósito principal de la segmentación es incrementar el rendimiento del procesador,
+                            permitiendo procesar varias instrucciones de manera parcialmente simultánea.
+                        </p>
+
+                        <div class = "section-tag"> Ventajas: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Mayor rendimiento </li>
+                            <li> Mejor aprovechamiento de los recursos del procesador </li>
+                            <li> Permite procesar varias instrucciones simultáneamente en difrentes etapas </li>
+                        </ul>
+
+                        <div class = "section-tag"> Desventajas: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Mayor complejidad del diseño </li>
+                            <li> Pueden presentarse conflictos entre instrucciones, conocidos como riesgo de pipeline </li>
+                        </ul>
+                    </div>
+                  </section>
+
+                  <!-- 1.1.3 -->
+                   <section id = "1-1-3">
+                    <h2> 1.1.3 Arquitecturas de Multiprocesamiento </h2>
+                    <div class = "content-card">
+                        <p> El <strong style = "color: #3b5998";> multiprocesamiento </strong> consiste en utilizar dos o más procesadores, o unidades de 
+                            procesamiento dentro de un sistema para realizar tareas de manera simultánea o paralela.
+                        </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 1/multiprocesamiento.jpg" alt = "Diagrama de multiprocesamiento Simétrico SMP">
+                            <figcaption> Figura 1.3: Estructura básica de multiprocesamiento simétrico (SMP). </figcaption>
+                        </div>
+
+                        <div class = "section-tag"> Características: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Utiliza múltiples unidades de procesamiento </li>
+                            <li> Permite ejecutar diferentes tareas al mismo tiempo </li>
+                            <li> Mejora la capacidad de procesamiento </li>
+                            <li> Puede aumentar el rendimiento general del sistema </li>
+                        </ul>
+
+                        <div class = "section-tag"> Ventajas: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Mayor capacidad de procesamiento </li>
+                            <li> Ejecución paralela de tareas </li>
+                            <li> Mejor rendimiento en aplicaciones que pueden dividirse en procesos independientes </li>
+                            <li> Mayor disponibilidad del sistema en determinadas configuraciones </li>
+                        </ul>
+
+                        <div class = "section-tag"> Desventajas: </div>
+                        <ul class = "custom-bullet-list">
+                            <li> Mayor costo </li>
+                            <li> Mayor complejidad de diseño y administración </li>
+                            <li> No todas las aplicaciones pueden aprovechar de manera eficiente varios procesadores </li>
+                        </ul>
+                    </div>
+                   </section>
+
+                   <!-- 1.2 -->
+                    <section id = "1-2">
+                        <h2> 1.2 Análisis de los Componentes </h2>
+                        <div class = "content-card">
+                            <p> Una computadora está formada por diferentes componentes que trabajan juntos para 
+                                procesar información. 
+                            </p>
+
+                            <p> Los principales componentes que veremos son: </p>
+
+                            <div class = "section-tag"> Procesamiento. </div>
+                            <ul>
+                                <li><strong> CPU </strong></li>
+                                <p> Se encarga de ejecutar instrucciones. </p>
+                            </ul>
+
+                            <div class = "section-tag"> Operaciones. </div>
+                            <ul>
+                                <li><strong> ALU </strong></li>
+                                <p> Realiza operaciones aritméticas y lógicas. </p>
+                            </ul>
+
+                            <div class = "section-tag"> Almacenamiento Temporal. </div>
+                            <ul>
+                                <li><strong> Registros </strong></li>
+                                <p> Guardan temporalmente información que está utilizando la CPU. </p>
+                            </ul>
+
+                            <div class = "section-tag"> Comunicación. </div>
+                            <ul>
+                                <li><strong> Buses </strong></li>
+                                <p> Transportan datos, direcciones y señales de control. </p>
+
+                                <li><strong> Memoria </strong></li>
+                                <p> Almacena programas y datos. </p>
+
+                                <li><strong> Entrada/Salida </strong></li>
+                                <p> Permite comunicarse y con dispositivos externos. </p>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 1.2.1 -->
+                     <section id = "1-2-1">
+                        <h2> 1.2.1 Arquitecturas </h2>
+                        <div class = "content-card"> 
+                            <p> Una <strong style = "color: #3e5fa6";> arquitectura </strong> define la forma en que se organizan los componentes de una computadora
+                                y cómo se comunican entre sí.
+                            </p>
+
+                            <p> Una de las arquitecturas fundamentales estudiadas es la arquitectura 
+                                Von Neumann.
+                            </p>
+
+                            <div class = "section-tag"> Sus elementos básicos incluyen: </div>
+                            <ul><li> Unidad de procesamiento </li></ul>
+                            <ul><li> Memoria </li></ul>
+                            <ul><li> Entrada/Salida </li></ul>
+                            <ul><li> Buses o canales de comunicación </li></ul>
+
+                            <div class = "info-note"> 
+                                <strong> Nota: </strong> característica fundamental de Von Neumann es el concepto de 
+                                programa almacenado, donde las instrucciones y los datos pueden encontrarse en la memoria.
+                            </div>
+                        </div>
+                     </section>
+
+                     <!-- 1.2.1.1 -->
+                      <section id = "1-2-1-1">
+                        <h2> 1.2.1.1 Unidad Central de Procesamiento (CPU) </h2>
+                        <div class = "content-card">
+                            <p> La <strong style = "color: #3e5fa6";> CPU, </strong> por sus siglas en inglés Central Processing Unit, es el componente encargado
+                                de ejecutar las instrucciones de los programas y procesar los datos.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 1/cpu-estructura.jpg" alt = "Diagrama de bloques interno de una CPU">
+                                <figcaption> Figura 1.4: Principales bloques funcionales dentro de la CPU. </figcaption>
+                            </div>
+
+                            <div class = "section-tag"> Entre las principales funciones de la CPU están: </div>
+                            <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                                <li style = "margin-bottom: 8px;"><strong> Ejecutar instrucciones: </strong> Interpreta y ejecuta las instrucciones del programa. </li>
+                                <li style = "margin-bottom: 8px;"><strong> Realizar operaciones: </strong> Procesa operaciones matemáticas y lógicas. </li>
+                                <li style = "margin-bottom: 8px;"><strong> Controlar procesos: </strong> Coordina las actividades internas de la computadora. </li>
+                                <li style = "margin-bottom: 8px;"><strong> Trabajar con memoria: </strong> Obtiene instrucciones y datos de la memoria. </li>
+                                <li><strong> Comunicarse con otros componentes: </strong> Utiliza buses para intercambiar información. </li>
+                            </ol>
+
+                            <p> La CPU ejecuta instrucciones mediante un proceso que incluye obtenerlas, 
+                                interpretarlas y realizar la operación correspondiente.
+                            </p>
+
+                            <div class = "section-tag"> Entre los componentes fundamentales de una CPU se encuentran: </div>
+                            <ul style = "margin-top: 5px;">
+                                <li><strong> Unidad de Control. </strong> </li>
+                                <p> Coordina la ejecución de las instrucciones. </p>
+
+                                <li><strong> ALU. </strong> </li>
+                                <p> Realiza operaciones aritméticas y lógicas. </p>
+
+                                <li><strong> Registros. </strong> </li>
+                                <p> Almacenan información temporalmente. </p>
+
+                                <li><strong> Reloj. </strong></li>
+                                <p> Ayuda a sincronizar las operaciones del procesador. </p>
+
+                            <li><strong> Buses internos. </strong></li>
+                            <p> Permiten el intercambio de información entre las diferentes partes. </p>
+                        </ul>
+
+                        <div class = "info-note"> 
+                            <strong> Nota: </strong> La ALU, la unidad de control y los registros son elementos fundamentales del 
+                            Funcionamiento interno de la CPU.
+                        </div>
+
+                        <h3> Ciclo de Instrucción </h3>
+                        <div class = "section-tag"> Una instrucción normalmente pasa por varias etapas. </div>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 1/ciclo-instruccion.jpg" alt = "Diagrama de ciclo de instrucción">
+                            <figcaption> Figura 1.5: Ciclo de Instrucción </figcaption>
+                        </div>
+                        <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                            <li style = "margin-bottom: 8px;"><strong> FETCH (Búsqueda): </strong></li>
+                            <p> La CPU obtiene la instrucción de la memoria. </p>
+
+                            <li style = "margin-bottom: 8px;"><strong> DECODE (Decodificación): </strong></li>
+                            <p> La CPU interpreta que significa la instrucción. </p>
+
+                            <li style = "margin-bottom: 8px;"><strong> EXECUTE (Ejecución): </strong></li>
+                            <p> Se realiza la operación solicitada. </p>
+
+                            <li style = "margin-bottom: 8px;"><strong> STORE (Almacenamiento): </strong></li>
+                            <p> El resultado se guarda donde corresponda. </p>
+                        </ol>
+                        </div>
+                      </section>
+
+                      <!-- 1.2.1.2 -->
+                       <section id = "1-2-1-2"> 
+                        <h2> 1.2.1.2 ALU - Unidad Aritmética Lógica (UAL/ALU) </h2>
+                        <div class = "content-card">
+                            <p> Es la parte de la CPU encargada de realizar operaciones aritméticas y lógicas. </p>
+                            <div class = "section-tag"> La ALU puede realizar operaciones matemáticas como: </div>
+                            <ul style = "margin-top: 5px;"> 
+                                <li><strong> ➕ Suma </strong> </li>
+                                <li><strong> ➖ Resta </strong></li>
+                                <li><strong> ✖️ Multiplicación </strong></li>
+                                <li><strong> ➗ División </strong></li>
+                            </ul>
+
+                            <p> Dependiendo de la arquitectura del procesador, pueden existir unidades 
+                                especializadas para operaciones más complejas.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 1/alu-diagrama.jpg" alt = "Diagrama de ALU">
+                                <figcaption> Figura 1.6: Entradas, señales de control, salida y banderas de ALU. </figcaption>
+                            </div>
+
+                            <h3> Operaciones Lógicas </h3>
+                            <p> La ALU también realiza operaciones lógicas. </p>
+                            <div class = "section-tag"> Algunas son: </div>
+                            <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;"> 
+                                <li style = "margin-bottom: 8px;"><strong> AND </strong></li>
+                                <p> Devuelve verdadero cuando las condiciones son verdaderad. </p>
+
+                                <li style = "margin-bottom: 8px;"><strong> OR </strong></li>
+                                <p> Devuelve verdadero cuando al menos una condición es verdadera. </p>
+
+                                <li style = "margin-bottom: 8px;"><strong> NOT </strong></li>
+                                <p> Invierte el valor lógico. </p>
+                                <p> Comparaciones. </p>
+                                <p> Por ejemplo: </p>
+                                <ul style = "margin-top: 5px;">
+                                    <li><p> 10 > 5 → verdadero </p></li>
+                                    <li><p> 3 > 8 → falso </p> </li>
+                                </ul>
+                           </ol>
+                        </div>
+                       </section>
+
+                       <!-- 1.2.1.3 -->
+                        <section id = "1-2-1-3">
+                            <h2> 1.2.1.3 Registros </h2>
+                            <div class = "content-card">
+                                <p> Los <strong style = "color: #3e5fa6;"> registros </strong> son pequeñas áreas de almacenamiento de muy velocidad que que se 
+                                    encuentran dentro del procesador.
+                                </p>
+
+                                <p> Se utilizan para guardar temporalmente información que la CPU necesita durante 
+                                    la ejecución de instrucciones.
+                                </p>
+
+                                <div class = "section-tag"> Pueden almacenar: </div>
+                                <ul><li> Datos </li></ul>
+                                <ul><li> Instrucciones </li></ul>
+                                <ul><li> Direcciones </li></ul>
+                                <ul><li> Resultados </li></ul>
+                                <ul><li> Información del estado </li></ul>
+
+                                <div class = "info-note">
+                                    <strong> Nota: </strong> Son mucho más pequeños que la memoria RAM, pero ofrecen un acceso 
+                                                             extremadamente rápido.
+                                </div>
+
+                                
+                                <div class = "section-tag-large"> ¿Por qué son importantes los registros? </div>
+
+                                <p> La CPU necesita trabajar rápidamente. 
+                                    Si tuviera que ir a la RAM cada vez que necesita un dato, el procesameinto
+                                    sería menos eficiente.
+                                    Por eso utiliza registros para mantener información que está utilizando en ese momento. 
+                                </p>
+
+                                <div class = "section-tag-large"> Tipos de Registros </div>
+                                <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;"> 
+                                    <li style = "margin-bottom: 8px;"><strong> Contador de Programa - PC </strong></li>
+                                    <p> Contiene la dirección de la siguiente instrucción que debe ejecutarse. </p>
+                                
+                                    <li style = "margin-bottom: 8px;"><strong> Registro de Instrucciones - IR </strong></li>
+                                    <p> Mantiene la instrucción que está siendo procesada. </p>
+                                
+                                    <li style = "margin-bottom: 8px;"><strong> Registros de Propósito General </strong></li>
+                                    <p> Se utilizan para almacenar datos y resultados temporales. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Registro de Estado</strong></li>
+                                    <p> Contiene información sobre determinadas condiciones producidas por las 
+                                        operaciones.
+                                    </p>
+                                
+                                    <li style = "margin-bottom: 8px;"><strong> Registro de Direcciones</strong></li>
+                                    <p> Contiene una dirección de memoria que se utilizará durante una operación. </p>
+                                </ol>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 1/registros-cpu.jpg" alt = "Diagrama de Registros">
+                                    <figcaption> Figura 1.7: Principales registros internos del procesador y su función específica. </figcaption>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 1.2.1.4 -->
+                        <section id = "1-2-1-4">
+                            <h2> 1.2.1.4 Buses </h2>
+                            <div class = "content-card">
+                                <p> Los <strong style = "color: #3e5fa6";> buses </strong> son sistemas de comunicación que permiten transferir información 
+                                    entre diferentes componentes de la computadora.
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 1/buses-detalle.jpg" alt = "Detalle de los buses de Direcciones, Datos y Control">
+                                    <figcaption> Figura 1.6: Conexiones y funciones de los tres buses principales. </figcaption>
+                                </div>
+
+                                <div class = "section-tag"> Conectan componentes como: </div>
+                                <ul style = "margin-top: 5px;"> 
+                                    <li> CPU </li>
+                                    <li> Memoria </li>
+                                    <li> Entrada/Salida </li>
+                                    <li> Otros dispositivos </li>
+                                </ul>
+
+                                <div class = "info-note">
+                                    <strong> Nota: </strong> Un bus puede transportar datos, direcciones y señales de control.
+                                </div>
+
+                                <p> Imagina que la CPU quiere leer un dato de la memoria. </p>
+                                <ul style = "margin-top: 5px;">
+                                    <p><span class = "dot-blue-1"></span><strong> Bus de direcciones: </strong><br></p>
+                                    <p> Indica:
+                                        "Quiero el dato que está en esta dirección."
+                                    </p>
+
+                                    <p><span class = "dot-blue-2"></span><strong> Bus de control: </strong><br></p>
+                                    <p> Indica: 
+                                        "Quiero realizar una operación de lectura."
+                                    </p>
+
+                                    <p><span class = "dot-blue-3"></span><strong> Bus de datos: </strong><br></p>
+                                    <p> Transporta: 
+                                        "Aquí está el dato solicitado."
+                                    </p>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <!-- 1.2.2 -->
+                         <section id = "1-2-2"> 
+                            <h2> 1.2.2 Memoria </h2>
+                            <div class = "content-card">
+                                <p> La <strong style = "color: #3e5fa6";> memoria </strong> de una computadora es el conjunto de componentes utilizados para 
+                                    almacenar datos, instrucciones y resultados que necesita el sistema.
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 1/memoria-jerarquia.jpg" alt = "Pirámide de Jerarquía de Memoria">
+                                    <figcaption> Figura 1.6: Pirámide de Jerarquía de Memoria (Velocidad vs Capacidad). </figcaption>
+                                </div>
+
+                                <div class = "section-tag"> La memoria permite que la computadora pueda: </div>
+                                <ul style = "margin-top: 5px;">
+                                    <li> Guardar información. </li>
+                                    <li> Recuperar datos. </li>
+                                    <li> Ejecutar programas. </li>
+                                    <li> Procesar instrucciones. </li>
+                                    <li> Mantener información temporalmente o de forma permanente. </li>
+                                </ul>
+
+                                <div class = "info-note">
+                                    <strong> Nota: </strong> No toda la memoria funciona de la misma manera.
+                                </div>
+                            
+                                <div class = "section-tag"> Existen diferentes tipos dependiendo de: </div>
+                                <ul style = "margin-top: 5px;">
+                                    <li> Velocidad </li>
+                                    <li> Capacidad </li>
+                                    <li> Duración de la información </li>
+                                    <li> Costo </li>
+                                </ul>
+
+                                <div class = "content-card">
+                                    <h2 style = "margin-top: 0; color: #2d3748;"> Conceptos básicos del manejo de la memoria </h2>
+
+                                    <div class = "section-tag-large"> ¿Qué es el manejo de la memoria? </div>
+                                    <p> Es el conjunto de técnicas que utiliza el sistema operativo para administrar el espacio 
+                                        de memoria que necesitan los programas.
+                                    </p>
+                                    <p> Se encarga de asignar, controlar, proteger y liberar memoria. </p>
+
+                                    <div class = "section-tag"> Administración de memoria </div>
+                                    <ul> 
+                                        <li> Asigna espacio a los procesos. </li>
+                                        <li> Lleva el control de qué espacio está ocupado y cuál está disponible. </li>
+                                        <li> Libera memoria cuando un programa termina. </li>
+                                        <li> Evita que un proceso interfiera con otro. </li>
+                                    </ul>
+
+                                    <div class = "section-tag"> Tipos de memoria </div>
+                                    <ul>
+                                        <li><strong> Memoria física: </strong> Espacio real disponible en el equipo. </li> 
+                                        <li><strong> Memoria lógica: </strong> Espacio de direcciones que utiliza cada programa. </li>
+                                        <li><strong> Memoria virtual: </strong></li>
+                                        <ul style = "margin-top: 5px;">
+                                            <li> Permite que un programa utilice un espacio de memoria mayor al disponible físicamente. </li>
+                                            <li> Utiliza almacenamiento secundario como apoyo. </li>
+                                            <li> Es más lenta que acceder directamente a la memoria física. </li>
+                                        </ul>
+                                    </ul>
+
+                                    <div class = "section-tag"> Asignación de memoria </div>
+                                    <p> El sistema operativo decide cuánto espacio necesita cada proceso y se lo asigna. </p>
+
+                                    <div class = "section-tag"> Liberación de memoria </div>
+                                    <p> Cuando un proceso termina, el espacio utilizado se libera para que pueda ser utilizado nuevamente. </p>
+
+                                    <div class = "section-tag"> Paginación </div>
+                                    <ul>
+                                        <li> Divide la memoria lógica en páginas de tamaño fijo. </li>
+                                        <li> La memoria física se divide en marcos. </li>
+                                        <li> Permite administrar la memoria de manera más eficiente. </li>
+                                    </ul>
+
+                                    <div class = "section-tag"> Segmentación </div>
+                                    <p> Divide un programa en partes lógicas, por ejemplo: </p>
+                                    <ul>
+                                        <li> Código </li>
+                                        <li> Datos </li>
+                                        <li> Pila </li>
+                                        <li> Heap </li>
+                                    </ul>
+                                    
+                                    <div class = "info-note"> 
+                                        <strong> Nota: </strong> Los segmentos pueden tener diferentes tamaños. 
+                                    </div>
+
+                                    <div class = "section-tag"> Fragmentación </div>
+                                    <p> Ocurre cuando parte de la memoria no puede aprovecharse eficientemente. </p>
+                                    <ul>
+                                        <li><strong> Interna: </strong> Espacio desperdiciado dentro de un bloque asignado. </li>
+                                        <li><strong> Externa: </strong> Espacios libres pequeños distribuidos entre bloques ocupados. </li>
+                                    </ul>
+
+                                    <div class = "section-tag"> Protección de memoria </div>
+                                    <p> Evita que un programa acceda o modifique indebidamente la memoria utilizada
+                                        por otro programa o por el sistema operativo.
+                                    </p>
+                                </div>
+                            </div>
+                         </section>
+
+                         <!-- 1.2.2.2 -->
+                          <section id = "1-2-2-2">
+                            <h2> 1.2.2.2 Memoria principal </h2>
+                            <div class = "content-card">
+                                <p> La <strong style = "color: #3b5998";> memoria principal </strong> es la memoria que utiliza
+                                la computadora para guardar temporalmente los datos y programas que están siendo utilizadas por el procesador. </p>
+                                <p> La memoria principal está formada principalmente por la RAM. </p>
+
+                                <div class = "section-tag"> ¿Para qué sirve? </div>
+                                <ul class = "custom-list">
+                                    <li> Guarda los programas que están en ejecución. </li>
+                                    <li> Almacena temporalmente los datos que necesita el procesador. </li>
+                                    <li> Permite que los programas funcionen de manera rápida. </li>
+                                    <li> Su contenido se pierde cuando se apaga la computadora. </li>
+                                </ul>
+
+                                <div class = "section-tag"> Características </div>
+                                <ul class = "custom-list">
+                                    <li> Guarda temporalmente datos y programas en uso. </li>
+                                    <li> Es mucho más rápida que el almacenamiento permanente. </li>
+                                    <li> Pierdela información al apagar el equipo. </li>
+                                    <li> Puede encontrarse en capacidades como 4 GB, 8 GB, 16 GB, etc. </li>
+                                </ul>
+
+                                <div class = "section-tag"> ¿Cómo funciona? </div>
+                                <p> El programa se carga desde el almacenamiento hacia la RAM, y posteriormente el procesador 
+                                    puede acceder a los datos que necesita.
+                                </p>
+                                <p> Almacenamiento → RAM → CPU </p>
+                            </div>
+                          </section>
+
+                          <!-- 1.2.2.3 -->
+                           <section id = "1-2-2-3"> 
+                            <h2> 1.2.2.2 Memoria caché </h2>
+                            <div class = "content-card">
+                                <p> La <strong style = "color: #3b5998";> memoria caché </strong> es una memoria muy rápida 
+                                    y de poca capacidad que se encuentra cerca del procesador. Su función es guardar temporalmente los
+                                    datos e instrucciones que la CPU utiliza con mayor frecuencia.
+                                </p>
+
+                                <div class = "section-tag"> ¿Para qúe sirve? </div>
+                                <ul class = "custom-list">
+                                    <li> Acelera el procesamiento de información. </li>
+                                    <li> Reduce el tiempo que la CPU espera para obtener datos. </li>
+                                    <li> Evita acceder constantemente a la memoria RAM. </li>
+                                    <li> Mejora el rendimiento del equipo. </li>
+                                </ul>
+
+                                <div class = "section-tag"> Tipos de memoria caché </div>
+                                <ul class = "custom-list">
+                                    <li> L1 </li>
+                                    <p> Es la más rápida y pequeña. Está dentro del procesador. </p>
+
+                                    <li> L2 </li>
+                                    <p> Tiene mayor capacidad que L1, pero es un poco más lenta. </p>
+
+                                    <li> L3 </li>
+                                    <p> Es más grande y generalmente es compartida entre varios núcleos. </p>
+                                </ul>
+
+                                <div class = "section-tag"> ¿Cómo funciona? </div>
+                                <p> CPU → Caché → RAM → Almacenamiento </p>
+
+                                <p> Cuando la CPU necesita un dato, primero busca en la caché. </p>
+                                <ul>
+                                    <li> Si encuentra el dato: Acceso rápido (acierto de caché). </li>
+                                    <li> Si no lo encuentra: Debe buscarlo en la RAM, lo que tarda más. </li>
+                                </ul>
+                            </div>
+                           </section>
+
+                           <!-- 1.2.3 -->
+                            <section id = "1-2-3">
+                                <h2 id = "1.2.3" class = "section-title"> 1.2.3 Manejo de la entrada/salida </h2>
+                                <div class = "content-card">
+
+                                    <h2 style = "margin-top: 0;"> 1.2.3.1 Módulos de entrada/salida </h2>
+
+                                    <div class = "diagram-container">
+                                        <img src = "../assets/img/unidad 1/entrada-salida.jpg" alt = "Diagrama de Esquema de un Módulo de E/S">
+                                        <figcaption> Figura 1.7: Interfaz del Módulo de E/S como puente de comunicación. </figcaption>
+                                    </div>
+
+                                    <p> Los módulos de <strong style = "color: #3b5998;"> entrada/salida </strong> (E/S) son 
+                                    componentes que permiten la comunicación entre el procesador y los dispositivos périfericos 
+                                    de una computadora, como el teclado, mouse, impresora, disco duro, etc. 
+                                    </p>
+
+                                    <h2 id = "1.2.3.2" class = "section-title"> 1.2.3.2 Entrada/Salida programada </h2>
+                                    <p> La <strong style = "color: #3b5998;"> E/S programada </strong> es una de las 
+                                    formas más sencillas de E/S, donde la CPU realiza todo el trabajo. 
+                                    Las instrucciones de E/S se escriben en programas informáticos, y cada transferencia 
+                                    de datos se inician en mediante una instrucción del programa. La CPU gestiona las 
+                                    transferencias de datos entre todos los dispositivos y la memoria. En la E/S programada, 
+                                    la CPU controla todos los aspectos de la transferencia de datos, como iniciar las 
+                                    operaciones de E/S, supervisar continuamente el estado de los dispositivos, transferir
+                                    datos entre dispositivos y registros, mover datos entre registros y memoria, y determinar 
+                                    cuándo finaliza la operación.
+                                    </p>
+
+                                    <h2 id = "1.2.3.3" class = "section-title"> 1.2.3.3 Entrada/Salida mediante interrupciones </h2>
+                                    <p> Permite que un dispositivo avise a la CPU cuando necesita atención o cuando ha terminado una 
+                                        operación. 
+                                        La CPU inicia una operación de E/S y puede continuar realizando otras tareas, cuando el dispositivo
+                                        termina o necesita atención, envía una señal de interrupción al procesador, haciendo que este atienda
+                                        temporalmente la solicitud. Así la CPU no entra en bucles de espera pasiva o sondeo (polling), permite
+                                        atender eventos externos de manera casi inmediata y facilita que el sistema maneje varios 
+                                        dispositivos y procesos a la vez de forma ordenada.
+                                    </p>
+
+                                    <h2 id = "1.2.3.4" class = "section-title"> 1.2.3.4 Acceso directo a memoria </h2>
+                                    <p> Es una característica del hardware que permite a los dispositivos periféricos transferir datos directamente
+                                        hacia y desde la memoria del sistema sin la intervención constante de la unidad central de procesamiento 
+                                        (CPU). Muchos sistemas hardware utilizan DMA, incluyendo controladores de unidades de disco, tarjetas gráficas 
+                                        y tarjetas de sonido. 
+                                        DMA es una característica esencial en todos los ordenadores modernos, ya que permite a dispositivos de diferentes
+                                        velocidades comunicarse sin someter a la CPU a una carga masiva de interrupciones. 
+                                    </p>
+
+                                    <p> Una transferencia DMA consiste principalmente en copiar un bloque de memoria de un dispositivo a otro.
+                                        En lugar de que la CPU inicie la transferencia, la transferencia se lleva a cabo por el controlador DMA.
+                                        Un ejemplo típico es mover un bloque de memoria desde una memoria externa a una interna más rápida.
+
+                                        Tal operación no ocupa al procesador y, por ende, éste puede efectuar otras tareas. Las transferencias DMA 
+                                        son esenciales para aumentar el rendimiento de aplicaciones que requieran muchos recursos.
+                                    </p>
+                                </div>
+                            </section>
+
+                            <!-- 1.2.4 -->
+                             <section id = "1-2-4">
+                                <h2 id = "1.2.4" class = "section-title"> 1.2.4 Buses </h2>
+                                <p> Los <strong style = "color: #3b5998"> buses </strong> son canales de comunicación que permiten 
+                                transportar información entre los diferentes componentes de una computadora, como el procesador, la 
+                                memoria y los dispositivos de entrada y salida.
+                                </p>
+
+                                <div class = "content-card">
+                                    <h2 style = "margin-top: 0;"> 1.2.4.1 Tipos de buses </h2>
+                                    <p>
+                                        Los buses son caminos de comunicación que permiten intercambiar información entre los componentes
+                                        de una computadora. 
+                                    </p>
+
+                                    <p> Los principales son: </p>
+                                    <div class = "section-tag-blue"> Bus de datos: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> 
+                                            Se encarga de transportar los datos entre el procesador, memoria y otros 
+                                            dispositivos.
+                                        </li>
+                                        
+                                        <li>
+                                            Su tamaño se mide en bits, por ejemplo 8, 16, 32 o 64 bits.
+                                        </li>
+
+                                        <li>
+                                            Mientras más bits pueda transportar, mayor cantidad de información puede 
+                                            manejar al mismo tiempo.
+                                        </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Bus de direcciones: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> 
+                                            Indica dónde se encuentra la información que el procesador necesita leer o dónde
+                                            debe almacenarla.
+                                        </li>
+                                       
+                                        <li> 
+                                            Comunica al procesador con una posición específica de la memoria.
+                                        </li>
+
+                                        <li>
+                                            Su tamaño determina la cantidad de memoria que puede direccionar.
+                                        </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Bus de control: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li>
+                                            Transporta las señales de control que coordinan las operaciones de la 
+                                            computadora.
+                                        </li>
+
+                                        <li>
+                                            Indica acciones como leer, escribir, activar dispositivos o solicitar 
+                                            interrupciones.
+                                        </li>
+
+                                        <li>
+                                            Permite que los diferentes componentes trabajan de manera coordinada.
+                                        </li>
+                                    </ul>
+
+                                    <h2 style = "margin-top: 0;"> 1.2.4.2 Estructura de los buses </h2>
+                                    <p> 
+                                        La estructura de un bus está formada por un conjunto de líneas o conductores que 
+                                        permiten transmitir información entre los componentes de la computadora.
+                                    </p>
+
+                                    <div class = "section-tag-blue"> Líneas de datos: </div>
+                                    <ul class = "custom-bullet-list"> 
+                                        <li> Transportan la información que se está procesando. </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Líneas de direcciones: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Transportan las direcciones que indican dónde se encuentra o dónde se 
+                                            guardará un dato.
+                                        </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Líneas de control: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Transportan señales que coordinan las operaciones. </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Ancho del bus: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Es la cantidad de bits que puede transportar el bus al mismo tiempo. </li>
+                                        <li> Por ejemplo, un bus de 32 bits puede transportar 32 bits de información 
+                                            simultáneamente.
+                                        </li>
+                                    </ul>
+
+                                    <h2 style = "margin-top: 0;"> 1.2.4.3 Jerarquías de buses </h2>
+                                    <p>
+                                        La <strong style = "color: #3b5998"> jerarquía de buses </strong> es la forma en que 
+                                        se organizan los diferentes buses de una computadora según su velocidad, función y tipo 
+                                        de dispositivos que conectan.
+                                    </p>
+
+                                    <div class = "section-tag-blue"> Bus principal </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Es el bus que conecta los componentes más importantes del sistema. </li>
+                                        <li> Generalmente necesita trabajar a alta velocidad. </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Bus de expansión </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Se utiliza para conectar dispositivos adicionales al sistema. </li>
+                                        <li> Por ejemplo, tarjetas de sonido, red u otros dispositivos de expansión. </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Bus de entrada/salida (E/S) </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Permite la comunicación entre la computadora y los dispositivos periféricos. </li>
+                                        <li> Algunos ejemplos son teclado, mouse, impresora, discos y dispositivos USB. </li>
+                                    </ul>
+                                </div>
+                             </section>
+
+                             <!-- 1.2.5 -->
+                              <section id = "1-2-5">
+                                <h2 id = "1.2.5" class = "section-title"> 1.2.5 Interrupciones </h2>
+
+                                <div class = "content-card">        
+                                    <p>
+                                        Las <strong style = "color: #3b5998"> interrupciones </strong> son señales que avisan
+                                        al procesador de que necesita atender un evento o tarea. Esto permite que la CPU detenga
+                                        temporalmente lo que está haciendo, atienda la solicitud y después continué con su trabajo.
+                                    </p>
+
+                                    <div class = "diagram-container">
+                                        <img src = "../assets/img/unidad 1/interrupcion-proceso.jpg" alt = "Diagrama del proceso de Interrupción">
+                                        <figcaption> Figura 1.9: Flujo de atención del procesador ante una interrupción de hardware. </figcaption>
+                                    </div>
+
+                                    <div class = "section-tag-blue"> Tipos de interrupciones: </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> De hardware: son generadas por dispositivos físicos, como el teclado, mouse, disco o 
+                                            impresora.
+                                        </li>
+
+                                        <li> De software: son generadas por un programa para solicitar un servicio al sistema. </li>
+                                        <li> Internas: ocurren debido a situaciones dentro del procesador, como errores o excepciones. </li>
+                                    </ul>
+                                </div>
+                              </section>
+              </main>
+        </div>
+    </body>
+</html>

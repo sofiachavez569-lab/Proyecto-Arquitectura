@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang = "es">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <title> Unidad 2 | Arquitectura de Computos </title>
+        <link href = "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel = "stylesheet">
+        <link rel = "stylesheet" href = "../assets/css/estilos.css">
+
+         <style>
+            .unit-layout {
+                max-width: 1200px;
+                margin: 2rem auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+            }
+
+            /* Menu lateral de navegacion interna */
+            .sidebar-index {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid var(--border-color);
+                position: sticky;
+                top: 90px;
+
+                /* --- NUEVOS CAMBIOS PARA EL SCROLL --- */
+                max-height: calc(100vh - 120px);   /* Evita que sea más alto que la pantalla */
+                overflow-y: auto;                  /* Muestra la barra de desplazamiento si es necesario */
+
+                height: fit-content;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            }
+
+            /* Personalizar la barra de desplazamiento para que se vea estetica */ 
+            .sidebar-index::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .sidebar-index::-webkit-scrollbar-thumb {
+                background-color: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            .sidebar-index h3 {
+                font-size: 1rem;
+                color: #2d3748;
+                margin-bottom: 1rem;
+                border-bottom: 2px solid #e2e8f0;
+                padding-bottom: 0.5rem;
+            }
+
+            .sidebar-index ul {
+                list-style: none;
+            }
+
+            .sidebar-index li {
+                margin-bottom: 0.6rem;
+            }
+
+            .sidebar-index a {
+                text-decoration: none;
+                color: #4a5568;
+                font-size: 0.88rem;
+                transition: color 0.2s; 
+            }
+
+            .sidebar-index a:hover {
+                color: #4a6fa5;
+                font-weight: 500;
+            }
+
+            /* Estilo para los subtemas normales (primer nivel) */
+            .sidebar-index .sub-item {
+                padding-left: 1rem;
+                font-size: 0.82rem;
+            }
+
+            /* Contenido principal de la teoria */
+            .theory-content {
+                background: white;
+                padding: 3rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+                border: 1px solid var(--border-color);
+            }
+
+            .theory-content h1 {
+                color: #2d3748;
+                margin-bottom: 0.5rem;
+                font-size: 2rem;
+            }
+
+            .objective {
+                background-color: #f0f4f8;
+                padding: 1rem 1.5rem;
+                border-left: 4px solid #8faadc;
+                border-radius: 0 8px 8px 0;
+                margin-bottom: 2rem;
+                color: #4a5568;
+                font-size: 0.95rem;
+            }
+
+            .theory-content h2 {
+                color: #3b5998;
+                margin-top: 2.5rem;
+                margin-bottom: 1rem;
+                font-size: 1.35rem;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 0.4rem;
+            }
+
+            .theory-content h3 {
+                color: #3b3748;
+                margin-top: 1.5rem;
+                margin-bottom: 0.6rem;
+                font-size: 1.1rem;
+            }
+
+            .theory-content p, .theory-content li {
+                color: #4a5568;
+                margin-bottom: 0.8rem;
+                line-height: 1.7;
+                font-size: 0.95rem;
+            }
+
+            .theory-content ul {
+                margin-left: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin-bottom: 1.5rem;
+                color: #4a6fa5;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            /* Estilos para contenedores de diagramas ilustrativos */
+            .diagram-container {
+                background-color: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 1rem;
+                margin: 1.5rem 0;
+                text-align: center;
+            }
+
+            .diagram-container img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 6px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .diagram-container figcaption {
+                margin-top: 0.75rem;
+                font-size: 0.85rem;
+                color: #4a5568;
+                font-style: italic;
+            }
+         </style>
+    </head>
+    
+    <body>
+
+        <header>
+            <div class = "logo"> Arq. de Computadoras </div>
+            <nav>
+                <ul>
+                    <li><a href = "../index.html"> Inicio </a></li>
+                    <li><a href = "unidad2.html" class = "active"> Unidad 2 </a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class = "unit-layout">
+            <!-- Indice lateral -->
+             <aside class = "sidebar-index">
+                <h3> Contenido de Unidad 2 </h3>
+                <ul class = "sidebar-menu">
+
+                    <!-- SECCIÓN 2.1 -->
+                    <li><a href = "#2-1" class = "menu-main"> 2.1 Organización del procesador </a></li>
+                    
+                    <!-- SECCIÓN 2.2 -->
+                    <li><a href = "#2-2" class = "menu-main"> 2.2 Estructura de registros </a>
+                        <ul>
+                            <li><a href = "#2-2-1" class = "menu-sub1"> 2.2.1 Registros visibles para o por el usuario </a></li>
+                            <li><a href = "#2-2-2" class = "menu-sub1"> 2.2.2 Registros de control y de estados </a></li>
+                            <li><a href = "#2-2-3" class = "menu-sub1"> 2.2.3 Ejemplos de registros de cpu reales </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- SECCIÓN 2.3 -->
+                     <li><a href = "#2-3" class = "menu-main"> 2.3 El ciclo de instrucción </a></li>
+                     <ul>
+                        <li><a href = "#2-3-1" class = "menu-sub1"> 2.3.1 Ciclo Fetch - Decode - Execute </a></li>
+                        <li><a href = "#2-3-2" class = "menu-sub1"> 2.3.2 Segmentación de instrucciones </a></li>
+                        <li><a href = "#2-3-3" class = "menu-sub1"> 2.3.3 Conjunto de instrucciones, características, y funciones </a></li>
+                        <li><a href = "#2-3-4" class = "menu-sub1"> 2.3.4 Modelos de direccionamiento </a></li>
+                     </ul>
+
+                    <!-- SECCIÓN 2.4 -->
+                     <li><a href = "#2-4" class = "menu-main"> 2.4 Casa de estudio de cpu reales </a></li>
+                </ul>
+             </aside>
+
+             <!-- Contenido teorico -->
+              <main class = "theory-content">
+                <a href = "../index.html" class = "back-link"> &larr; Volver al Inicio </a>
+
+                <h1> Unidad 2. Estructura y funcionamiento de la unidad central de procesamiento </h1>
+                <div class = "objective">
+                    <strong> Objetivo de la unidad: </strong> Analizar la organización interna de la Unidad Central
+                    de Procesamiento, la clasificación y función de sus registros, las etapas del ciclo de instrucción,
+                    la segmentación de cauce, los modos de direccionamiento y su implementación en arquitecturas de 
+                    procesadores reales.
+                </div>
+
+                <!-- 2.1 -->
+                <section id = "2-1">
+                        <h2> 2.1 Organización del proceso </h2>
+                        <div class = "content-card">
+                            <p> El <strong style = "color: #3e5fa6;"> procesador </strong>, también conocido como CPU, 
+                            es el componente encargado de interpretar y ejecutar las instrucciones de los programas.
+                            </p>
+
+                            <div class = "section-tag-blue"> ¿Cuál es su función? </div>
+                            <p> 
+                                Su función principal es coordinar las operaciones internas del sistema y procesar la información
+                                necesaria para el funcionamiento de la computadora. 
+                                Para lograrlo, utiliza diferentes componentes internos como registros, buses y 
+                                unidades de control que trabajan de manera sincronizada.
+                            </p>
+                        </div>
+                </section>
+
+                <!-- 2.2 -->
+                 <section id = "#2-2">
+                    <h2> 2.2 Estructura de registros </h2>
+                    <div class = "content-card">
+                        <p> 
+                            Los <strong style = "color: #3e5fa6;"> registros </strong> son pequeñas unidades de 
+                            almacenamiento de alta velocidad ubicadas dentro de la CPU. 
+                        </p>
+
+                        <div class = "section-tag-blue"> ¿Cuál es su función? </div>
+                        <p> 
+                            Su función es guardar temporalmente datos, instrucciones y direcciones de memoria utilizados
+                            durante la ejecución de programas. Debido a su rápidez, permiten reducir accesos constantes 
+                            a la memoria RAM y mejorar el rendimiento general del procesador. 
+                        </p>
+                    </div>
+                 </section>
+                
+                <!-- 2.2.1 -->
+                  <section id = "#2-2-1">
+                    <h2> 2.2.1 Registro visibles para el usuario </h2>
+                    <div class = "content-card">
+                        <p>
+                            Los <strong style = "color: #3e5fa6;"> registros visibles para el usuario </strong> son 
+                            aquellos a los que el programador puede acceder directamente mediante instrucciones del 
+                            software. Se utilizan principalmente para almacenar datos temporales, direcciones de memoria y 
+                            resultados de operaciones durante la ejecución. 
+                        </p>
+                    </div>
+                  </section>
+
+                  <!-- 2.2.2 -->
+                   <section id = "#2-2-2">
+                    <h2> 2.2.2 Registro de control y estado </h2>
+                    <div class = "content-card">
+                        <p>
+                            Estos registros permiten supervisar y coordinar la ejecución de instrucciones.
+                        </p>
+
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Contador de Programa (PC): </strong> dirección de la próxima instrucción. </li>
+
+                            <li><strong> Registro de Instrucción (IR): </strong> instrucción que se está ejecutando. </li>
+
+                            <li><strong> Registro de Estado/Flags: </strong> indican condiciones como cero, negativo, desbordimiento o acarreo. </li>
+
+                            <li><strong> Registro de Control </strong></li>
+                        </ul>
+                    </div>
+                   </section>
+
+                   <!-- 2.2.3 -->
+                    <section id = "#2-2-3">
+                        <h2> 2.2.3 Ejemplo de Registro de CPU reales </h2>
+                        <div class = "content-card">
+                            <p>
+                                x86 (Intel/AMD)
+                            </p>
+
+                            <ul class = "custom-bullet-list">
+                                <li><strong> EAX, EBX, ECX, EDX: </strong> registros de próposito general. </li>
+
+                                <li><strong> EIP: </strong> contador de programa. </li>
+
+                                <li><strong> EFLAGS: </strong> registro de estado con banderas (carry, zero, sign, overflow). </li>
+                            </ul>
+
+                            <p> ARM </p>
+                            <ul class = "custom-bullet-list">
+                                <li><strong> R0-R15: </strong> registros de próposito general. </li>
+
+                                <li><strong> PC (Program Counter): </strong> dirección de la instrucción actual. </li>
+
+                                <li><strong> CPSR (Current Program Status Register): </strong> contiene flags y modo de ejecución. </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 2.3 -->
+                     <section id = "#2-3">
+                        <h2> 2.3 El Ciclo de Instrucción </h2>
+                        <div class = "content-card">
+                            <p> El <strong style = "color: #3e5fa6;"> ciclo de instrucción </strong> describe cómo 
+                            la CPU procesa cada orden:
+                            </p>
+
+                            <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                                <li style = "margin-bottom: 8px;"><strong> Fetch (Captura): </strong></li>
+                                <ul class = "custom-bullet-list"> 
+                                    <li> La CU obtiene la instrucción desde la memoria usando el PC. </li>
+                                </ul>
+
+                                <li style = "margin-bottom: 8px;"><strong> Decode (Decodificación>): </strong></li>
+                                <ul class = "custom-bullet-list">
+                                    <li> El decodificador interpreta el código de operación. </li>
+                                </ul>
+
+                                <li style = "margin-bottom: 8px;"><strong> Execute (Ejecución): </strong></li>
+                                <ul class = "custom-bullet-list">
+                                    <li> La ALU realiza la operación indicada. </li>
+                                </ul>
+
+                                <li style = "margin-bottom: 8px;"><strong> Memory Access (Acceso a memoria, si aplica): </strong></li>
+                                <ul class = "custom-bullet-list">
+                                    <li> 
+                                        Se leen o escriben datos en memoria.
+                                    </li>
+                                </ul>
+
+                                <li style = "margin-bottom: 8px;"><strong> Write Back (Escritura de resultados): </strong></li>
+                                <ul class = "custom-bullet-list">
+                                    <li> El resultado se guarda en un registro o en memoria. </li>
+                                </ul>
+                            </ol>
+                        </div>
+                     </section>
+
