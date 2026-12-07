@@ -206,7 +206,7 @@
                      </ul>
 
                     <!-- SECCIÓN 2.4 -->
-                     <li><a href = "#2-4" class = "menu-main"> 2.4 Casa de estudio de cpu reales </a></li>
+                     <li><a href = "#2-4" class = "menu-main"> 2.4 Casos de estudio de cpu reales </a></li>
                 </ul>
              </aside>
 
@@ -230,6 +230,11 @@
                             es el componente encargado de interpretar y ejecutar las instrucciones de los programas.
                             </p>
 
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 2/organizacion-procesador.jpg" alt = "Organización del Procesador">
+                                <figcaption> Figura 2.1: Organización del procesador. </figcaption>
+                            </div>
+
                             <div class = "section-tag-blue"> ¿Cuál es su función? </div>
                             <p> 
                                 Su función principal es coordinar las operaciones internas del sistema y procesar la información
@@ -248,6 +253,11 @@
                             Los <strong style = "color: #3e5fa6;"> registros </strong> son pequeñas unidades de 
                             almacenamiento de alta velocidad ubicadas dentro de la CPU. 
                         </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 2/estructura-registros.jpg" alt = "Estructura de los registros">
+                            <figcaption> Figura 2.2: Estructura de los registros. </figcaption>
+                        </div>
 
                         <div class = "section-tag-blue"> ¿Cuál es su función? </div>
                         <p> 
@@ -268,6 +278,11 @@
                             software. Se utilizan principalmente para almacenar datos temporales, direcciones de memoria y 
                             resultados de operaciones durante la ejecución. 
                         </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 2/registros-visibles-usuario.jpg" alt = "Registros Visibles">
+                            <figcaption> Figura 2.3: Registros visibles. </figcaption>
+                        </div>
                     </div>
                   </section>
 
@@ -278,6 +293,11 @@
                         <p>
                             Estos registros permiten supervisar y coordinar la ejecución de instrucciones.
                         </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 2/registros-control.jpg" alt = "Registro de Control">
+                            <figcaption> Figura 2.4: Registro de Control. </figcaption>
+                        </div>
 
                         <ul class = "custom-bullet-list">
                             <li><strong> Contador de Programa (PC): </strong> dirección de la próxima instrucción. </li>
@@ -315,6 +335,11 @@
 
                                 <li><strong> CPSR (Current Program Status Register): </strong> contiene flags y modo de ejecución. </li>
                             </ul>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 2/ejemplo-registro.jpg" alt = "Ejemplo">
+                                <figcaption> Figura 2.5: Ejemplo de Registro de CPU </figcaption>
+                            </div>
                         </div>
                     </section>
 
@@ -325,6 +350,11 @@
                             <p> El <strong style = "color: #3e5fa6;"> ciclo de instrucción </strong> describe cómo 
                             la CPU procesa cada orden:
                             </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 2/ciclo-instruccion.jpg" alt = "Ciclo de Instrucción">
+                                <figcaption> Figura 2.6: Ciclo de Instrucción </figcaption>
+                            </div>
 
                             <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
                                 <li style = "margin-bottom: 8px;"><strong> Fetch (Captura): </strong></li>
@@ -356,4 +386,203 @@
                             </ol>
                         </div>
                      </section>
+
+                     <!-- 2.3.1 -->
+                      <section id = "2-3-1">
+                        <h2> 2.3.1 Ciclo Fetch - Decode - Execute </h2>
+                        <div class = "content-card">
+                            <div class = "section-tag-blue"> La CPU sigue un ciclo básico para ejecutar instrucciones: </div>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 2/ciclo-fetch.jpg" alt = "Ciclo Fetch">
+                                <figcaption> Figura 2.7: Ciclo Fetch-Decode-Execute </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Fetch: </strong></li>
+                                <p> 
+                                    La unidad de control obtiene la instrucción desde la memoria principal (RAM) usando el
+                                    contador de programa (PC).
+                                </p>
+
+                                <li><strong> Decode: </strong></li>
+                                <p>
+                                    La instrucción es interpretada por la unidad de control, que determina qué operación 
+                                    realizar y qué recursos usar.
+                                </p>
+
+                                <li><strong> Execute: </strong></li>
+                                <p>
+                                    La unidad aritmético-lógica (ALU) o la unidad de coma flotante ejecuta la operación, y 
+                                    los resultados se almacenan en registros o memoria.
+                                </p>
+                            </ul>
+                        </div>
+                      </section>
+
+                      <!--2.3.2 -->
+                      <section id = "2-3-2">
+                        <h2> 2.3.2 Segmentación de instrucciones </h2>
+                        <div class = "content-card">
+                            <p> La <strong style = "color: #3e5fa6;"> segmentación </strong> permite que varias instrucciones se procesen en paralelo, dividiendo el 
+                                ciclo en etapas:
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 2/segmentacion-instrucciones.jpg" alt = "Segmentación de Instrucciones">
+                                <figcaption> Figura 2.8: Segmentación de Instrucciones </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li> Etapa 1: Captura </li>
+                                <li> Etapa 2: Decodificación </li>
+                                <li> Etapa 3: Ejecución </li>
+                                <li> Etapa 4: Acceso a memoria (si es necesario) </li>
+                                <li> Etapa 5: Escritura de resultados </li>
+                            </ul>
+                        </div>
+                      </section>
+
+                      <!-- 2.3.3 -->
+                       <section id = "2-3-3">
+                        <h2> 2.3.3 Conjunto de instrucciones, características y funciones </h2>
+                        <div class = "content-card">
+                            <p> 
+                                El ISA (Instruction Set Architecture) define las operaciones 
+                                que la CPU puede ejecutar. 
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 2/conjunto-instrucciones.jpg" alt = "Conjunto de instrucciones">
+                                <figcaption> Figura 2.9: Conjunto de instrucciones, características y funciones. </figcaption>
+                            </div>
+
+                            <div class = "section-tag-blue"> Sus características principales son: </div>
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Tipos de instrucciones: </strong></li>
+                                <p> Aritméticas, lógicas, de control de flujo, de acceso a memoria, de entrada/salida. </p>
+
+                                <li><strong> Modos de direccionamiento: </strong></li>
+                                <p> Cómo se accede a los datos (directo, indirecto, inmediato, por registro). </p>
+
+                                <li><strong> Tamaño de palabra: </strong></li>
+                                <p> Número de bits que la CPU procesa (32, 64 bits). </p>
+
+                                <li><strong> Funciones clave: </strong></li>
+                                <ul style = "margin-top: 5px;">
+                                    <li> Ejecutar operaciones matemáticas y lógicas. </li>
+                                    <li> Controlar el flujo de programas (saltos, bucles). </li>
+                                    <li> Gestionar la comunicación con memoria y periféricos. </li>
+                                    <li> Coordinar procesos mediante interrupciones. </li>
+                                </ul>
+                            </ul>
+                        </div>
+                       </section>
+
+                       <!-- 2.3.4 -->
+                        <section id = "2-3-4">
+                            <h2> 2.3.4 Modos de direccionamiento </h2>
+                            <div class = "content-card">
+                                <div class = "section-tag-blue"> ¿Qué son? </div>
+                                <p> 
+                                    Son la forma en la que una instrucción le indica al procesador donde se encuentra el operando
+                                    que debe utilizar. Y se dividen en 8 modos de direccionamiento: 
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 2/modos-direccionamiento.jpg" alt = "Modos de direccionamiento">
+                                    <figcaption> Figura 2.10: Modos de direccionamiento. </figcaption>
+                                </div>
+
+                                <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento inmediato: </strong></li>
+                                    <p> Aquel donde el dato esta directamente dentro de la instrucción. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento directo o absoluto: </strong></li>
+                                    <p> La instrucción contiene la dirección de memoria donde se encuentra el dato. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento indirecto: </strong></li>
+                                    <p> En este caso, la dirección indicada por la instrucción no contiene directamente el dato, 
+                                        sino otra dirección que apunta al dato. 
+                                    </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento mediante registro: </strong></li>
+                                    <p> El dato se encuentra en un registro de la CPU. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento indirecto mediante registro: </strong></li>
+                                    <p> El registro contiene una dirección de memoria, no el dato directamente. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento indexado: </strong></li>
+                                    <p> La dirección efectiva se obtiene sumando una dirección base y un índice y lo podemos representar
+                                        como:
+                                    </p>
+
+                                    <p> Dirección efectiva = dirección base + índice </p>
+
+                                    <p> Por ejemplo con los valores de DB = 1000 e índice de 20, quedando DE = 1000 + 20 = 1020. </p>
+                                    <p> Es especialmente útil para trabajar con arreglos. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento basado en registro: </strong></li>
+                                    <p> Es parecido al indexado, pero se utiliza un registro como base, por ejemplo: </p>
+                                    <p> Registro base = 1000 y Desplazamiento = 20, entonces DE = 1000 + 20 = 1020 </p>
+                                    <p> Es muy utilizado para acceder a estructuras de datos, variables locales y datos almacenados en memoria. </p>
+
+                                    <li style = "margin-bottom: 8px;"><strong> Direccionamiento relativo: </strong></li>
+                                    <p> La dirección se obtiene utilizando la dirección actual de ejecución y un desplazamiento. </p>
+                                    <p> Dirección efectiva = PC + desplazamiento </p>
+                                    <p> Donde PC es el Program Counter (contador de programa), que contiene la dirección de la siguiente instrucción 
+                                        que debe ejecutarse.
+                                    </p>
+                                </ol>
+                            </div>
+                        </section>
+
+                        <!-- 2.4 -->
+                         <section id = "2-4">
+                            <h2> 2.4 Casos de estudio de CPU reales </h2>
+                            <div class = "content-card">
+                                <div class = "section-tag-blue"> ¿Qué son? </div>
+                                <p> 
+                                    Son aquellos que consisten en tomar un procesador real y analizar características como su 
+                                    arquitectura, núcleos, frecuencia, etc.
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 2/casos-estudio.jpg" alt = "Casos de estudio">
+                                    <figcaption> Figura 2.11: Casos de estudio de CPU. </figcaption>
+                                </div>
+
+                                <p>
+                                    Entre los ejemplos más claros están los Intel Core de arquitectura x86-64. 
+                                    Los AMD Ryzen de arquitectura x86-64.
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 2/caso-estudio-intel.png" alt = "Casos de estudio">
+                                    <figcaption> Figura 2.12: Intel Core. </figcaption>
+                                </div>
+
+                                <p>
+                                    También existen los ARM cortex, que son procesadores para dispositivos móviles basada en una 
+                                    arquitectura AMD centrada en un enfoque RISC (Reduced Instruction Set Computer).
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 2/caso-estudio-arm.png" alt = "Casos de estudio">
+                                    <figcaption> Figura 2.13: ARM. </figcaption>
+                                </div>
+
+                                <p>
+                                    Y por último, los Intel 8086 el cual fue introducido en 1978 y es uno de los procesadores
+                                    fundamentales en la historia de la arquitectura x86. 
+                                    Ya que permite estudiar conceptos que son mucho más sencillos de visualizar que en una CPU 
+                                    moderna.
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 2/caso-estudio-1978.png" alt = "Casos de estudio">
+                                    <figcaption> Figura 2.13: ARM. </figcaption>
+                                </div>
+                            </div>
+                         </section>
 

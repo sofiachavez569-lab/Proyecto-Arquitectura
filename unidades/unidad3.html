@@ -247,6 +247,11 @@
                                 <li> Ratón </li>
                             </ul>
 
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/chipset-general.jpg" alt = "Chip set">
+                                <figcaption> Figura 3.1: Chip Set. </figcaption>
+                            </div>
+
                             <p>
                                 Puedes imaginarlo como un controlador de tráfico: organiza, prioriza y encamina los 
                                 datos para que nada choque y todo llegue a tiempo.
@@ -275,6 +280,11 @@
                             La <strong style = "color: #3e5fa6;"> CPU </strong> no se conecta directamente a la 
                             mayoría de los componentes, sino que utiliza el chipset como puente de comunicación.
                         </p>
+
+                        <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/cpu-chipset.jpg" alt = "CPU">
+                                <figcaption> Figura 3.2: CPU. </figcaption>
+                            </div>
 
                         <div class = "section-tag-blue"> Función: </div>
                         <ul class = "custom-bullet-list">
@@ -407,6 +417,11 @@
                             todo ese tráfico.
                         </p>
 
+                        <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/controlador-bus.jpg" alt = "Controlador de bus">
+                                <figcaption> Figura 3.3: Controlador de Bus. </figcaption>
+                            </div>
+
                         <div class = "section-tag-blue"> Funciones principales: </div>
                         <ul class = "custom-bullet-list">
                             <li><strong> Arbitraje: </strong></li>
@@ -479,12 +494,556 @@
                             procesador CPU/memoria y los dispositivos periféricos (teclado, disco duro, etc).
                         </p>
 
+                        <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/puertos.jpg" alt = "Puertos">
+                                <figcaption> Figura 3.4: Puertos y Puertas de E/S. </figcaption>
+                        </div>
+
                         <div class = "section-tag-blue"> Función principal: </div>
                         <p>
                             Actuar como puente y traducir la información entre el bus del sistema y los controladores
                             de los periféricos.
                         </p>
-                        
+
                         <div class = "section-tag-blue"> Tipos principales: </div>
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Serie: </strong> Transmiten datos bit a bit (ej. USB, Ethernet). </li>
+                            
+                            <li><strong> Mapeados en Memoria (MMIO): </strong> Comparten el mismo espacio de direcciones 
+                            que la RAM. </li>
+
+                            <li><strong> Mapeados en E/S (Isolated I/O): </strong> Utilizan un espacio de direcciones y 
+                            líneas de control independientes. </li>
+                        </ul>
                     </div>
                    </section>
+
+                   <!-- 3.1.4 -->
+                    <section id = "3-1-4">
+                        <h2> 3.1.4 Controlador de Interrupciones </h2>
+                        <div class = "content-card">
+                            <p> El <strong style = "color: #3e5fa6;"> controlador de interrupciones </strong> es un componente adicional y un sistema 
+                            con controladores de interrupciones que se utiliza para gestionar las peticiones de interrupciones.
+                            Cada módulo de entrada y salida tiene líneas de petición de interrupción y reconocimiento conectadas
+                            al controlador de interrupciones. 
+                            </p>
+
+                            <p> 
+                                De esta manera, el procesador solo debe tener una línea de petición de interrupción y una de 
+                                reconocimiento conectadas al controlador de interrupción para gestionar las peticiones de entrada 
+                                y salida.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/controlador-interrupciones.jpg" alt = "Controlador de Interrupciones">
+                                <figcaption> Figura 3.5: Controlador de Interrupciones. </figcaption>
+                            </div>
+
+                            <p>
+                                Las funciones del controlador de interrupción son de las siguientes:
+                            </p>
+
+                            <ul class = "custom-bullet-list">
+                                <li> 
+                                    Establecer una política de prioridades para los módulos de entrada y salida del 
+                                    controlador.
+                                </li>
+
+                                <li>
+                                    Hay que destacar qué módulo de entrada y salida necesita atención e informe al 
+                                    procesador.
+                                </li>
+
+                                <li>
+                                    La gestión de interrupciones de este sistema es similar a la gestión de interrupciones 
+                                    con un solo módulo de entrada y salida, por lo que debe de ajustar la etapa de reconocimiento
+                                    de interrupciones para administrar las prioridades y determinar qué atención periférica
+                                    necesita.
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 3.1.5 -->
+                     <section id = "3-1-5">
+                        <h2> 3.1.5 Controlador de acceso directo a memoria (DMA) </h2>
+                        <div class = "content-card">
+                            <p> 
+                                Es un circuito integrado en la estructura del chipset que transfiere datos entre los periféricos
+                                y la memoria RAM sin pasar por la CPU.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/controlador-dma.jpg" alt = "Controlador de acceso">
+                                <figcaption> Figura 3.5: Controlador de acceso directo a memoria. </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li> 
+                                    Permite que discos duros, redes o tarjetas de sonnido muevan grandes bloques de datos
+                                    directamente a la RAM.
+                                </li>
+
+                                <li> Proceso básico: </li>
+                                <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                                    <li> El periférico pide acceso al DMA. </li>
+                                    <li> El DMA le solicita a la CPU liberar el bus de datos. </li>
+                                    <li> La CPU cede el bus y el DMA realiza la transferencia directamente a la RAM. </li>
+                                    <li> Al finalizar, el DMA envía una interrupción (IRQ) a la CPU para avisar que los datos están listos. </li>
+                                </ol>
+
+                                <li> Beneficio: Evita que la CPU pierda tiempo copiando byte por byte, liberándola para 
+                                    ejecutar otros procesos.
+                                </li>
+                            </ul>
+                        </div>
+                     </section>
+
+                     <!-- 3.1.6 -->
+                      <section id = "3-1-6">
+                        <h2> 3.1.6 Circuitos de temporización </h2>
+                        <div class = "content-card">
+                            <p>
+                                Idea principal: Son los circuitos que generan el "reloj" de la computadora, la señal que
+                                marca el ritmo para que todo trabaje coordinado.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/circuitos-temporizacion.jpg" alt = "Circuitos de temporización">
+                                <figcaption> Figura 3.6: Circuitos de Temporización. </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li> La señal de reloj es una onda cuadrada que sube y baja constantemente. </li>
+
+                                <li> Cada subida y bajada completa es un ciclo de reloj. </li>
+
+                                <li> Frecuencia: Cuántos ciclos hay por segundo. Se mide en Hertz (Hz): </li>
+                                <ul style = "margin-top: 5px;">
+                                    <li> 1 MHz = un millón de ciclos por segundo. </li>
+                                    <li> 1 GHz = mil millones de ciclos por segundo. </li>
+                                </ul>
+
+                                <li> Periodo: Lo que dura un ciclo. Ejemplo: a 1 GHz, cada ciclo dura 1 nanosegundo. </li>
+                            </ul>
+                        </div>
+                      </section>
+
+                      <!-- 3.1.7 -->
+                       <section id = "3-1-7">
+                        <h2> 3.1.7 Circuitos de control </h2>
+                        <div class = "content-card">
+                            <p>
+                                Son los componentes electrónicos (controladores) encargados de gestionar, coordinar y 
+                                sincronizar la transferencia de datos entre la CPU/memoria y los dispositivos periféricos.
+                            </p>
+
+                            <div class = "section-tag-blue"> ¿Qué hacen? </div>
+                            <p> 
+                                Interpretan las órdenes de la CPU, gestionan las señales de reloj y verifican el estado del 
+                                periférico (ocupado, listo, error) antes de transferir datos.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 3/circuitos-control.jpg" alt = "Circuitos de control">
+                                <figcaption> Figura 3.7: Circuitos de control. </figcaption>
+                            </div>
+
+                            <div class = "section-tag-blue"> Componentes clave: </div>
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Registros de Estado, Control y Datos: </strong> Almacenan las órdenes, el estado 
+                                actual y los datos en tránsito. </li>
+
+                                <li><strong> Lógica de Decodificación: </strong> Reconoce la dirección específica del 
+                                dispositivo asignada por el sistema. </li>
+
+                                <li><strong> Mecanismos de operación: </strong></li>
+                                <ul style = "margin-top: 5px;">
+                                    <li> E/S Programada: La CPU consulta constantemente si el circuito está listo (Polling). </li>
+
+                                    <li> Interrupciones (Interrupts): El circuito de control avisa a la CPU solo cuando necesita atención. </li>
+
+                                    <li> DMA (Acceso Directo a Memoria): El circuito transfiere bloques de datos directamente a la RAM sin 
+                                        saturar la CPU.
+                                    </li>
+                                </ul>
+                            </ul>
+                        </div>
+                       </section>
+
+                       <!-- 3.1.8 -->
+                        <section id = "3-1-8">
+                            <h2> 3.1.8 Controles de video </h2>
+                            <div class = "content-card">
+                                <p>
+                                    Los <strong style = "color: #3e5fa6;"> controles de video, </strong> también llamados controladores
+                                    de video o adaptadores gráficos, son componentes encargados de procesar y enviar la información visual 
+                                    desde la computadora hacia un monitor o pantalla.
+                                </p>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 3/controles-video.jpg" alt = "Controles de video">
+                                    <figcaption> Figura 3.8: Controles de video. </figcaption>
+                                </div>
+
+                                <div class = "section-tag-blue"> Puntos clave </div>
+                                <ul class = "custom-bullet-list">
+                                    <li><strong> Función principal: </strong></li>
+                                    <p> 
+                                        Convierten los datos digitales generados por la computadora en señales que pueden ser interpretadas 
+                                        por una pantalla. 
+                                    </p>
+
+                                    <li><strong> Intermediario entre CPU y monitor: </strong></li>
+                                    <p>
+                                        Reciben instrucciones de la CPU y de la memoria, procesan las imágenes y controlan su presentación. 
+                                    </p>
+
+                                    <li><strong> Memoria de video: </strong></li>
+                                    <p> Utilizan una memoria propia, conocida como VRAM, para almacenar temporalmente: </p>
+                                    <ul style = "margin-top: 5px;">
+                                        <li> Imágenes </li>
+                                        <li> Colores </li>
+                                        <li> Texturas </li>
+                                        <li> Cuadros o frames </li>
+                                        <li> Información de resolución </li>
+                                    </ul>
+
+                                    <li><strong> Procesador gráfico: </strong></li>
+                                    <p>
+                                        Muchos controladores incluyen una GPU, especializada en realizar cálculos gráficos de forma
+                                        más rápida que la CPU.
+                                    </p>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <!-- 3.2 -->
+                         <section id = "3-2">
+                            <h2> 3.2 Aplicaciones </h2>
+                            <div class = "content-card">
+                                <p> 
+                                    El punto de <strong style = "color: #3e5fa6;"> aplicaciones </strong> aborda cómo el hardware (procesadores, 
+                                    buses, memoria y periféricos) se diseña, selecciona y optimiza para atender tareas o entornos de cómputo específicos. 
+                                </p>
+
+                                <ul class = "custom-bullet-list">
+                                    <li><strong> Adecuación de hardware: </strong></li>
+                                    <p> 
+                                        Evalúa la potencia de procesamiento, el ancho de banda y la capacidad de E/S necesarios según el tipo de 
+                                        software (por ejemplo, cómputo gráfico, procesamiento en tiempo real o bases de datos).
+                                    </p>
+
+                                    <li><strong> Integración Sistema-Periférico: </strong></li>
+                                    <p>
+                                        Analiza la relación entre los controladores del chipset, la memoria y las interfaces físicas (Entrada/Salida,
+                                        Almacenamiento y Fuentes de Alimentación) para garantizar que el sistema opere con estabilidad y eficiencia.
+                                    </p>
+
+                                    <li> Las aplicaciones sirven de enlace entre las especificaciones técnicas de la arquitectura y las necesidades
+                                        prácticas del usuario o la industria.
+                                    </li>
+                                </ul>
+                            </div>
+                         </section>
+
+                         <!-- 3.2.1 -->
+                          <section id = "3-2-1">
+                            <h2> 3.2.1 Entrada/Salida </h2>
+                            <div class = "content-card">
+                                <div class = "section-tag-blue"> ¿Qué son? </div>
+                                <p> 
+                                    Son todos los aparatos que le sirven a la computadora para recibir información (entrada) y 
+                                    para mostrarla o sacarla (salida).                                
+                                </p>
+
+                                <div class = "section-tag-blue"> Ejemplos: </div>
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 3/ejemplo-entrada-salida.png" alt = "Ejemplo">
+                                    <figcaption> Figura 3.: Ejemplo. </figcaption>
+                                </div>
+                                <ul class = "custom-bullet-list">
+                                    <li><strong> Entrada: </strong> teclado, mouse, micrófono, cámara, escáner. </li>
+                                    <li><strong> Salida: </strong> monitor, bocinas, impresora, proyector. </li>
+                                    <li><strong> Entrada y salida a la vez: </strong> pantalla touch, USB, tarjeta de red, 
+                                    disco duro externo.
+                                    </li>
+                                </ul>
+
+                                <div class = "section-tag-blue"> ¿Cómo se conectan? </div>
+                                <p>
+                                    Por <strong style = "color: #3e5fa6;"> puertos y conectores </strong> como USB, HDMI, audio,
+                                    Ethernet o Bluetooth. Cada dispositivo tiene un controlador (un chip pequeño) que sirve de 
+                                    "traductor" entre el dispositivo y la computadora, porque cada uno habla a su manera.
+                                </p>
+
+                                <div class = "section-tag-blue"> ¿Cómo se comunica la CPU con ellos? </div>
+                                <p> Hay tres formas: </p>
+                                <ol style = "padding-left: 1.8rem; margin-top: 0.5rem;">
+                                    <li><strong> E/S programada: </strong></li>
+                                    <p>
+                                        La CPU está preguntando todo el tiempo "¿ya terminaste?". Gasta mucho tiempo.
+                                    </p>
+
+                                    <li><strong> Por interrupciones: </strong></li>
+                                    <p>
+                                        El dispositivo le avisa a la CPU cuando ya terminó, y mientras tanto la CPU hace otras
+                                        cosas.
+                                    </p>
+
+                                    <li><strong> DMA: </strong></li>
+                                    <p>
+                                        El dispositivo pasa los datos directo a la memoria sin molestar a la CPU.
+                                    </p>
+                                </ol>
+                            </div>
+                          </section>
+
+                          <!-- 3.2.2 -->
+                           <section id = "3-2-2">
+                            <h2> 3.2.2 Almacenamiento </h2>
+                            <div class = "content-card">
+                                <p> El <strong style = "color: #3e5fa6;"> almacenamiento </strong> es el subsistema encargado 
+                                    de conservar instrucciones y datos. Se organiza en una jerarquía que equilibra costo, 
+                                    velocidad y capacidad a lo largo de los buses del sistema.
+                                </p>
+
+                                <div class = "section-tag-blue"> ¿Cómo se organiza la jerarquía? </div>
+                                <ul class = "custom-bullet-list">
+                                    <li><strong> Registros del Procesador: </strong></li>
+                                    <p>
+                                        Almacenamiento ultra rápido integrado directamente en la CPU.
+                                    </p>
+
+                                    <li><strong> Memoria Caché (L1, L2, L3): </strong></li>
+                                    <p>
+                                        Memoria SRAM integrada/cercana a la CPU que almacena datos de acceso frecuente
+                                        para reducir la latencia del bus.
+                                    </p>
+
+                                    <li><strong> Memoria Principal (RAM): </strong></li>
+                                    <p>
+                                        Memoria volátil de acceso aleatorio (DRAM) conectada mediante el bus de datos 
+                                        donde residen los programas en ejecución.
+                                    </p>
+
+                                    <li><strong> Almacenamiento Secundario/Masivo: </strong></li>
+                                    <p>
+                                        Dispositivos no volátiles (SSD NVMe/SATA, HDD) conectado mediante controladores
+                                        de E/S.
+                                    </p>
+
+                                    <li><strong> Mecanismos Arquitectónicos Clave: </strong></li>
+                                    <ul style = "margin-top: 5px;">
+                                        <li> Principio de Localidad: Espacial y temporal (base para que la caché funcione). </li>
+                                    </ul>
+
+                                    <li><strong> Mapeo de Memoria/Espacio de Direcciones: </strong></li>
+                                    <p>
+                                        La CPU usa el bus de direcciones para ubicar cada celda de almacenamiento.
+                                    </p>
+
+                                    <li><strong> Acceso Directo a Memoria (DMA): </strong></li>
+                                    <p>
+                                        Permite que el almacenamiento secundario trasnfiera bloques completos hacia 
+                                        la RAM sin intervenir la CPU.
+                                    </p>
+                                </ul>
+                            </div>
+                           </section>
+
+                           <!-- 3.2.3 -->
+                            <section id = "3-2-3">
+                                <h2> 3.2.3 Fuentes de almacenamiento </h2>
+                                <div class = "content-card">
+                                    <p>
+                                        Todos los electrodomésticos cotidianos, como televisores, computadoras o radios,
+                                        cuentan con una fuente de alimentación que les permite obtener energía de la red
+                                        eléctrica en los diferentes voltajes requeridos. Además, este componente 
+                                        proporciona cierto grado de protección frente a las eventuales fluctuaciones del 
+                                        suministro eléctrico, como la sobretensión. 
+                                    </p>
+
+                                    <p> Las fuentes de alimentación pueden ser de dos tipos: 
+                                        <strong style = "color: #3e5fa6;"> líneales o conmutivas </strong>
+                                    </p>
+
+                                    <div class = "section-tag-blue"> Fuentes de alimentación líneales </div>
+                                    <p>
+                                        Las <strong style = "color: #3e5fa6;"> fuentes de alimentación líneales </strong> son
+                                        aquellas cuyos componentes están dispuestos de manera sucesiva, conforme al siguiente 
+                                        esquema: transformador (reductor de tensión), rectificador (conversión de voltaje alterno a 
+                                        onda completa), filtro (conversión de onda completa a continua) y regulación (mantenimiento del
+                                        voltaje de salida ante variaciones en la carga).
+                                    </p>
+
+                                    <p>
+                                        La energía se convierte en calor durante la regulación. Sin embargo, posee un bajo costo y un 
+                                        diseño compacto.
+                                    </p>
+
+                                    <div class = "section-tag-blue"> Fuentes de alimentación conmutativas </div>
+                                    <p>
+                                        Las <strong style = "color: #3e5fa6;"> fuentes de alimentación conmutativas </strong> son 
+                                        aquellas que operan a tráves de la transformación de la energía mediante transistores 
+                                        polarizados inversamente. 
+                                    </p>
+
+                                    <p>
+                                        Su esquema de componentes es: rectificador, conmutador, transformador, otro rectificador y 
+                                        salida.
+                                    </p>
+
+                                    <p>
+                                        Esto les permite operar de manera mucho más eficiente que las fuentes líneales, ya que tienen 
+                                        menor tamaño y menor calentamiento.
+                                    </p>
+                                </div>
+                            </section>
+
+                            <!-- 3.3 -->
+                             <section id = "3-3">
+                                <h2> 3.3 Ambientes de servicio </h2>
+                                <div class = "content-card">
+                                    <p>
+                                        Estos hacen referencia a las infraestructuras y plataformas de cómputo (hardware, servidores, 
+                                        redes y almacenamiento) diseñadas para respaldar, ejecutar y mantener operativas las aplicaciones
+                                        de software que prestan servicios a distintos sectores.
+                                    </p>
+
+                                    <p> Se organizan y configuran los recursos informáticos para garantizar aspectos clave así como: </p>
+                                    <ul class = "custom-bullet-list">
+                                        <li> Que el servicio esté activo cuando se necesite. </li>
+                                        <li> Que el sistema pueda crecer si aumenta la cantidad de usuarios o datos. </li>
+                                        <li> Que la información esté protegida y el sistema no se caiga ante un error. </li>
+                                    </ul>
+
+                                    <p> Cada ambiente exige un diseño de hardware diferente: </p>
+                                    <ul class = "custom-bullet-list">
+                                        <li> 
+                                            No se requiere la misma arquitectura para un punto de venta en un negocio local, 
+                                            que para un servicio industrial en una fábrica, o un centro de datos de comercio 
+                                            electónico con millones de visitas simultáneas. 
+                                        </li>
+                                    </ul>
+                                </div>
+                             </section>
+
+                             <!-- 3.3.1 -->
+                              <section id = "3-3-1">
+                                <h2> 3.3.1 Negocios </h2>
+                                <div class = "content-card">
+                                    <div class = "section-tag-blue"> ¿Qué es? </div>
+                                    <p>
+                                        Es cómo se usa la arquitectura de computadoras dentro de una empresa o negocio, es decir,
+                                        qué equipos necesita para trabajar bien.
+                                    </p>
+
+                                    <div class = "section-tag-blue"> ¿Qué se usa en un negocio? </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li> 
+                                            Computadoras de escritorio y laptops para el trabajo diario: facturar, hacer 
+                                            documentos, atender clientes.
+                                        </li>
+
+                                        <li>
+                                            Servidores para guardar la información de la empresa (clientes, ventas, inventario) y 
+                                            compartirla entre todos. 
+                                        </li>
+
+                                        <li>
+                                            Redes (cableadas y WiFi) para que todo esté conectado.
+                                        </li>
+
+                                        <li>
+                                            Punto de venta (TPV): caja, lector de código de barras, impresora de tickets, terminal de 
+                                            tarjetas.
+                                        </li>
+
+                                        <li>
+                                            Sistemas de gestión como ERP o sistemas de inventario, para controlar productos, compras y 
+                                            ventas.
+                                        </li>
+
+                                        <li>
+                                            Respaldo de datos o nube para no perder información.
+                                        </li>
+                                    </ul>
+
+                                    <div class = "section-tag-blue"> Ejemplos </div>
+                                    <p>
+                                        Una tienda tiene su caja con lector de códigos (E/S), una computadora que registra la venta, un 
+                                        servidor que actualiza el inventario y una red que conecta todo, así cuando vendes algo, el 
+                                        inventario se descuenta solo.
+                                    </p>
+                                </div>
+                              </section>
+
+                              <!-- 3.3.2 -->
+                               <section id = "3-3-2">
+                                <h2> 3.3.2 Industria </h2>
+                                <div class = "content-card">
+                                    <p>
+                                        Es el sector tecnológico y comercial dedicado al diseño, fabricación y comercialización de los 
+                                        componentes fundamentales del hardware (procesadores, memorias, chipset y buses) que impulsan la 
+                                        computación moderna.
+                                    </p>
+
+                                    <div class = "section-tag-blue"> ¿Qué abarca? </div>
+                                    <ul class = "custom-bullet-list">
+                                        <li><strong> Diseñadores Fabless (Sin fábrica): </strong></li>
+                                        <p>
+                                            Empresas que crean las arquitecturas e instrucciones y licencian
+                                            diseños.
+                                        </p>
+
+                                        <li><strong> Fundidoras (Foundries): </strong></li>
+                                        <p>
+                                            Fabricantes especializados en litografía de semicondcutores en obleas de silicio.
+                                        </p>
+
+                                        <li><strong> Empresas EDA e IP: </strong></li>
+                                        <p>
+                                            Proveedores de software de diseño de circuitos y bloques de propiedad intelectual. 
+                                        </p>
+
+                                        <li><strong> Modelos Arquitectónicos Dominantes: </strong></li>
+                                        <ul style = "margin-top: 5px;">
+                                            <li> x86: Dominante en computadoras de escritorio y servidores (Intel, AMD).</li>
+
+                                            <li> ARM: Dominante en dispositivos móviles, eficiencia energética e infraestructura 
+                                                  cloud moderna.</li>
+                                        </ul>
+                                    </ul>
+                                </div>
+                               </section>
+
+                               <!-- 3.3.3 -->
+                                <section id = "3-3-3">
+                                    <h2> 3.3.3 Comercio electrónico </h2>
+                                    <div class = "content-card">
+                                        <div class = "section-tag-blue"> ¿Qué es? </div>
+                                        <p>
+                                            El <strong style = "color: #3e5fa6;"> comercio electrónico </strong> es el 
+                                            proceso de compraventa de bienes y servicios a tráves de Internet. Implica el
+                                            intercambio de productos o servicios entre empresas, consumidores o ambos.
+                                        </p>
+
+                                        <p>
+                                            Hoy en día, el comercio electrónico puede referirse al comercio entre empresas a 
+                                            a transacciones comerciales internas. También puede aplicarse a, por ejemplo:
+                                        </p>
+
+                                        <ul class = "custom-bullet-list">
+                                            <li> Las tienas online de los minoristas multicanal con ubicaciones físicas. </li>
+                                            <li> Plataformas de economía colaborativa que facilitan la compra de servicios 
+                                                como viajes compartidos.
+                                            </li>
+                                            <li> Sitios de redes sociales como Facebook, donde los consumidores interactúan 
+                                                con el llamado comercio social.
+                                            </li>
+                                            <li> Organizaciones que venden productos digitales para uso empresarial.  </li>
+                                        </ul>
+                                    </div>
+                                </section>

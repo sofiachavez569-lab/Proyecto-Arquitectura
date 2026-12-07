@@ -135,6 +135,15 @@ header nav ul li a:hover, header nav ul li a.active {
     background-color: #cbd5e1;
 }
 
+.btn-third {
+    background-color: var(--primary-pastel);
+    color: var(--text-color);
+}
+
+.btn-third:hover {
+    background-color: var(--primary-hover);
+}
+
 /* Contenedor principal */
 .container {
     max-width: 1100px;
@@ -427,4 +436,36 @@ footer {
 .custom-bullet-list ul li {
     padding-left: 4px;
     margin-bottom: 6px;
+}
+
+.hero .author {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid #d9e4f5;
+    color: #3b5998;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+}
+
+.hero .institution {
+    margin-top: -0.4rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.92rem;
+}
+
+.hero .institution a {
+    color: #2b6cb0;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px dashed rgba(43, 108, 176, 0.45);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero .institution a:hover {
+    color: #1e4e8c;
+    border-bottom-color: #1e4e8c;
 }

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang = "es">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <title> Unidad 4 | Arquitectura de Computos </title>
+        <link href = "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel = "stylesheet">
+        <link rel = "stylesheet" href = "../assets/css/estilos.css">
+
+         <style>
+            .unit-layout {
+                max-width: 1200px;
+                margin: 2rem auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+            }
+
+            /* Menu lateral de navegacion interna */
+            .sidebar-index {
+                background: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid var(--border-color);
+                position: sticky;
+                top: 90px;
+
+                /* --- NUEVOS CAMBIOS PARA EL SCROLL --- */
+                max-height: calc(100vh - 120px);   /* Evita que sea más alto que la pantalla */
+                overflow-y: auto;                  /* Muestra la barra de desplazamiento si es necesario */
+
+                height: fit-content;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            }
+
+            /* Personalizar la barra de desplazamiento para que se vea estetica */ 
+            .sidebar-index::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .sidebar-index::-webkit-scrollbar-thumb {
+                background-color: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            .sidebar-index h3 {
+                font-size: 1rem;
+                color: #2d3748;
+                margin-bottom: 1rem;
+                border-bottom: 2px solid #e2e8f0;
+                padding-bottom: 0.5rem;
+            }
+
+            .sidebar-index ul {
+                list-style: none;
+            }
+
+            .sidebar-index li {
+                margin-bottom: 0.6rem;
+            }
+
+            .sidebar-index a {
+                text-decoration: none;
+                color: #4a5568;
+                font-size: 0.88rem;
+                transition: color 0.2s; 
+            }
+
+            .sidebar-index a:hover {
+                color: #4a6fa5;
+                font-weight: 500;
+            }
+
+            /* Estilo para los subtemas normales (primer nivel) */
+            .sidebar-index .sub-item {
+                padding-left: 1rem;
+                font-size: 0.82rem;
+            }
+
+            /* Contenido principal de la teoria */
+            .theory-content {
+                background: white;
+                padding: 3rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+                border: 1px solid var(--border-color);
+            }
+
+            .theory-content h1 {
+                color: #2d3748;
+                margin-bottom: 0.5rem;
+                font-size: 2rem;
+            }
+
+            .objective {
+                background-color: #f0f4f8;
+                padding: 1rem 1.5rem;
+                border-left: 4px solid #8faadc;
+                border-radius: 0 8px 8px 0;
+                margin-bottom: 2rem;
+                color: #4a5568;
+                font-size: 0.95rem;
+            }
+
+            .theory-content h2 {
+                color: #3b5998;
+                margin-top: 2.5rem;
+                margin-bottom: 1rem;
+                font-size: 1.35rem;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 0.4rem;
+            }
+
+            .theory-content h3 {
+                color: #3b3748;
+                margin-top: 1.5rem;
+                margin-bottom: 0.6rem;
+                font-size: 1.1rem;
+            }
+
+            .theory-content p, .theory-content li {
+                color: #4a5568;
+                margin-bottom: 0.8rem;
+                line-height: 1.7;
+                font-size: 0.95rem;
+            }
+
+            .theory-content ul {
+                margin-left: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin-bottom: 1.5rem;
+                color: #4a6fa5;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            /* Estilos para contenedores de diagramas ilustrativos */
+            .diagram-container {
+                background-color: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 1rem;
+                margin: 1.5rem 0;
+                text-align: center;
+            }
+
+            .diagram-container img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 6px;
+                display: block;
+                margin: 0 auto;
+            }
+
+            .diagram-container figcaption {
+                margin-top: 0.75rem;
+                font-size: 0.85rem;
+                color: #4a5568;
+                font-style: italic;
+            }
+         </style>
+    </head>
+    
+    <body>
+
+        <header>
+            <div class = "logo"> Arq. de Computadoras </div>
+            <nav>
+                <ul>
+                    <li><a href = "../index.html"> Inicio </a></li>
+                    <li><a href = "unidad4.html" class = "active"> Unidad 4 </a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class = "unit-layout">
+            <!-- Indice lateral -->
+             <aside class = "sidebar-index">
+                <h3> Contenido de Unidad 4 </h3>
+                <ul class = "sidebar-menu">
+
+                    <!-- SECCIÓN 4.1 -->
+                    <li><a href = "#4-1" class = "menu-main"> 4.1 Aspectos básicos de la computación paralela </a></li>
+
+                    <!-- 4.2 -->
+                    <li><a href = "#4-2" class = "menu-main"> 4.2 Tipos de computación paralela </a>
+                        <ul>
+                            <li><a href = "#4-2-1" class = "menu-sub1"> 4.2.1 Clasificación </a></li>
+                            <li><a href = "#4-2-2" class = "menu-sub1"> 4.2.2 Arquitectura de computadoras secuenciales </a></li>
+                            <li><a href = "#4-2-3" class = "menu-sub1"> 4.2.3 Organización de direcciones de memoria </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 4.3 -->
+                    <li><a href = "#4-3" class = "menu-main"> 4.3 Sistema de memoria (compartida) multiprocesadores </a>
+                        <ul>
+                            <li><a href = "#4-3-1" class = "menu-sub1"> 4.3.1 Redes de interconexión dinámica (indirecta) </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 4.4 -->
+                    <li><a href = "#4-4" class = "menu-main"> 4.4 Sistema de memoria distribuida multicomputadoras </a>
+                        <ul>
+                            <li><a href = "#4-4-1" class = "menu-sub1"> 4.4.1 Redes de interconexión estáticas </a></li>
+                        </ul>
+                    </li>
+
+                    <!-- 4.5 -->
+                    <li><a href = "#4-5" class = "menu-main"> 4.5 Casos para estudios </a></li>
+                </ul>
+             </aside>
+
+             <!-- Contenido teorico -->
+              <main class = "theory-content">
+                <a href = "../index.html" class = "back-link"> &larr; Volver al Inicio </a>
+
+                <h1> Unidad 4. Procesamiento paralelo </h1>
+                <div class = "objective">
+                    <strong> Objetivo de la unidad: </strong> Comprender los fundamentos del cómputo paralelo, las 
+                    diferencias frente a la ejecución secuencial, las clasificaciones arquitectónicas y la 
+                    organización de memoria y redes de interconexión en sistemas multiprocesador y multicomputadora.
+                </div>
+
+                <!-- 4.1 -->
+                <section id = "4-1">
+                        <h2> 4.1 Aspectos básicos de la computación paralela </h2>
+                        <div class = "content-card">
+                            <p>
+                                La <strong style = "color: #3e5fa6;"> computación paralela </strong> consiste en 
+                                dividir un problema o carga de trabajo en varias partes que se resuelven de manera 
+                                simultánea mediante múltiples unidades de procesamiento (núcleos, procesadores o nodos en red)
+                                para reducir el tiempo total de ejecución.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 4/aspectos-basicos.jpg" alt = "Aspectos básicos">
+                                <figcaption> Figura 4.1: Aspectos básicos. </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Paralelismo vs Concurrencia: </strong></li>
+                                <p>
+                                    La concurrencia organiza varias tareas que avanzan en el mismo periodo 
+                                    (incluso alternándose en un núcleo), mientras que el paralelismo ejecuta varias operaciones 
+                                    literalmente al mismo tiempo en hardware distinto.
+                                </p>
+
+                                <li><strong> Granularidad: </strong></li>
+                                <ul style = "margin-top: 5px;">
+                                    <li> Grano fino: Tareas pequeñas con mucha comunicación frecuente entre unidades. </li>
+                                    
+                                    <li> Grano grueso: Tareas más grandes e independientes con menor intercambio de datos. </li>
+                                </ul>
+
+                                <li><strong> Leyes de rendimiento y escalabilidad: </strong></li>
+                                <ul style = "margin-top: 5px;">
+                                    <li> Ley de Amdahl: La aceleración máxima está limitada por la parte del programa que no 
+                                        puede paralelizarse y debe ejecutarse de forma secuencial.
+                                    </li>
+
+                                    <li> Sobrecarga (overhead): El tiempo extra que cuesta crear hilos/procesos, repartir datos, 
+                                        sincronizarlos y esperar a que todos terminen. 
+                                    </li>
+                                </ul>
+                            </ul>
+                        </div>
+                </section>
+
+                <!-- 4.2 -->
+                 <section id = "4-2">
+                    <h2> 4.2 Tipos de computación paralela </h2>
+                    <div class = "content-card">
+                        <p> 
+                            Según cómo se distribuyan las instrucciones, los datos y los recursos físicos, 
+                            el cómputo paralelo puede aplicarse en distintos niveles:
+                        </p>
+
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Paralelismo a nivel de bits y de instrucciones (ILP): </strong></li>
+                            <p>
+                                El procesador opera sobre palabras más anchas o ejecuta varias instrucciones en distintas 
+                                etapas/unidades internas a la vez (por ejemplo, segmentación o ejecución superescalar).
+                            </p>
+
+                            <li><strong> Paralelismo de datos (SIMD): </strong></li>
+                            <p>
+                                Se aplica la misma operación simultáneamente sobre muchos datos distintos, como ocurre en 
+                                vectores o en unidades gráficas (GPU).
+                            </p>
+
+                            <li><strong> Paralelismo de tareas/hilos: </strong></li>
+                            <p>
+                                Distintos núcleos o hilos ejecutan funciones o bloques diferentes de un mismo programa 
+                                al mismo tiempo.
+                            </p>
+
+                            <li><strong> Computación distribuida/clústeres: </strong></li>
+                            <p>
+                                Varias computadoras independientes trabajan coordinadas sobre una red para resolver 
+                                tareas complejas.
+                            </p>
+                        </ul>
+                    </div>
+                 </section>
+
+                 <!-- 4.2.1 -->
+                  <section id = "4-2-1">
+                    <h2> 4.2.1 Clasificación </h2>
+                    <div class = "content-card">
+                        <p>
+                            Una de las clasificaciones más utilizadas en arquitectura de computadoras es la taxonomía de 
+                            Flynn, que agrupa los sistemas según el flujo de instrucciones y el flujo de datos:
+                        </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 4/clasificacion.jpg" alt = "Clasificación">
+                            <figcaption> Figura 4.2: Clasificación. </figcaption>
+                        </div>
+
+                        <ul class = "custom-bullet-list">
+                            <li><strong> SISD (Single Instruction, Single Data): </strong></li>
+                            <p>
+                                Una sola instrucción actúa sobre un solo dato por ciclo; corresponde al modelo clásico secuencial.
+                            </p>
+
+                            <li><strong> SIMD (Single Instruction, Multiple Data): </strong></li>
+                            <p>
+                                Una misma instrucción se aplica simultáneamente a múltiples datos (ideal para arreglos, 
+                                multimedia e inteligencia artificial).
+                            </p>
+
+                            <li><strong> MISD (Multiple Instruction, Single Data): </strong></li>
+                            <p>
+                                Varias instrucciones operan sobre un mismo flujo de datos; es poco común en hardware comercial y 
+                                se asocia a esquemas especializados o de tolerancia a fallos.
+                            </p>
+
+                            <li><strong> MIMD (Multiple Instruction, Multiple Data): </strong></li>
+                            <p>
+                                Múltiples procesadores ejecutan distintas instrucciones sobre diferentes datos de forma independiente; 
+                                es la base de los procesadores multinúcleo modernos, multiprocesadores y clústeres.
+                            </p>
+                        </ul>
+                    </div>
+                  </section>
+
+                  <!-- 4.2.2 -->
+                   <section id = "4-2-2">
+                    <h2> 4.2.2 Arquitectura de computadoras secuenciales </h2>
+                    <div class = "content-card">
+                        <p>
+                            Las <strong style = "color: #3e5fa6;"> computadoras secuenciales </strong> se basan tradicionalmente en el 
+                            modelo de Von Neumann, donde las instrucciones se buscan, decodifican y ejecutan una tras otra de 
+                            forma ordenada.
+                        </p>
+
+                        <div class = "diagram-container">
+                            <img src = "../assets/img/unidad 4/arquitectura-computadoras.jpg" alt = "Arquitectura de Computadoras">
+                            <figcaption> Figura 4.3: Arquitectura de Computadoras Secuenciales. </figcaption>
+                        </div>
+
+                        <ul class = "custom-bullet-list">
+                            <li><strong> Funcionamiento paso a paso: </strong></li>
+                            <p>
+                                El contador de programa (PC) indica la dirección de la siguiente instrucción, se lee desde 
+                                memoria, se interpreta y se ejecuta antes de pasar con normalidad a la siguiente.
+                            </p>
+
+                            <li><strong> Ventajas: </strong></li>
+                            <p>
+                                Su modelo de programación es más sencillo de razonar y depurar porque el orden de ejecución
+                                es predecible.
+                            </p>
+
+                            <li><strong> Limitaciones: </strong></li>
+                            <p>
+                                Al depender de un único flujo principal y compartir un canal hacia la memoria, enfrenta el 
+                                llamado cuello de botella de Von Neumann y topa con límites físicos de frecuencia y consumo 
+                                energético cuando se busca aumentar solo los GHz.
+                            </p>
+                        </ul>
+                    </div>
+                   </section>
+
+                   <!-- 4.2.3 -->
+                    <section id = "4-2-3">
+                        <h2> 4.2.3 Organización de direcciones paralelas </h2>
+                        <div class = "content-card">
+                            <p>
+                                En sistemas con múltiples procesadores o núcleos, la organización de direcciones de memoria 
+                                define cómo se ubican y acceden los datos en el espacio de direcciones:
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 4/organizacion-direcciones.jpg" alt = "Organización direcciones">
+                                <figcaption> Figura 4.4: Organización direcciones. </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Espacio de direcciones compartido (UMA/NUMA): </strong></li>
+                                <p>
+                                    Todos los procesadores ven un mismo espacio global de direcciones; un procesador puede 
+                                    leer o escribir datos que otro dejó en memoria.
+                                </p>
+
+                                <ul style = "margin-top: 5px;">
+                                    <li> UMA (Uniform Memory Access): El tiempo de acceso a memoria es similar para todos los 
+                                        procesadores.
+                                    </li>
+
+                                    <li> NUMA (Non-Uniform Memory Access): Cada procesador tiene memoria local más rápida y tarda 
+                                        más al acceder a la memoria asignada a otro nodo. 
+                                    </li>
+                                </ul>
+
+                                <li><strong> Espacio de direcciones privado/distribuido: </strong></li>
+                                <p>
+                                    Cada nodo o procesador administra su propia memoria local y no accede directamente a 
+                                    la memoria de otro mediante simples cargas o tiendas, sino mediante envío de mensajes.
+                                </p>
+
+                                <li><strong> Coherencia de caché: </strong></li>
+                                <p>
+                                    Cuando varios núcleos tienen copias de un mismo dato en su caché, el hardware o el protocolo 
+                                    deben asegurar que todos trabajen con el valor actualizado y no con datos obsoletos.
+                                </p>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- 4.3 -->
+                     <section id = "4-3">
+                        <h2> 4.3 Sistema de memoria (compartida) multiprocesadores </h2>
+                        <div class = "content-card">
+                            <p>
+                                Un <strong style = "color: #3e5fa6;"> multiprocesador de memoria compartida </strong> integra 
+                                dos o más CPUs o núcleos estrechamente acoplados que comparten una memoria principal común y 
+                                operan bajo un mismo sistema operativo.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 4/sistema-memoria.jpg" alt = "Sistema memoria">
+                                <figcaption> Figura 4.5: Sistema memoria. </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Comunicación y sincronización: </strong></li>
+                                <p>
+                                    Los procesadores intercambian información leyendo y escribiendo variables compartidas en 
+                                    memoria, usando mecanismos como bloqueos (locks), semáforos o instrucciones atómicas para 
+                                    evitar condiciones de carrera.
+                                </p>
+
+                                <li><strong> Ventajas: </strong></li>
+                                <p>
+                                    Facilita el intercambio rápido de datos sin copiar grandes bloques por red y simplifica 
+                                    el desarrollo de programas multihilo.
+                                </p>
+
+                                <li><strong> Retos: </strong></li>
+                                <p>
+                                    A medida que crecen muchos procesadores, el acceso concurrente a la memoria y el mantenimiento 
+                                    de la coherencia de caché generan contención y pueden limitar el escalamiento.
+                                </p>
+                            </ul>
+                        </div>
+                     </section>
+
+                     <!-- 4.3.1 -->
+                      <section id = "4-3-1">
+                        <h2> 4.3.1 Redes de interconexión dinámica (indirecta) </h2>
+                        <div class = "content-card">
+                            <ul class = "custom-bullet-list">
+
+                                <div class = "diagram-container">
+                                    <img src = "../assets/img/unidad 4/sistema-memoria.jpg" alt = "Redes de interconexión">
+                                    <figcaption> Figura 4.6: Redes de interconexión. </figcaption>
+                                </div>
+
+                                <li><strong> Medio compartido: </strong> Varios dispositivos se conectan a un canal o bus común. </li>
+                                <ul style = "margin-top: 5px;">
+                                    <li> Es sencillo y económico para pocos procesadores, pero el ancho de banda se reparte 
+                                        entre todos y aparece congestión o arbitraje frecuente al aumentar el número de nodos.
+                                    </li>
+                                </ul>
+
+                                <li><strong> Conmutadas: </strong> Utilizan conmutadores (switches) y rutas configurables para enlazar distintos 
+                                    emisores y receptores en paralelo.
+                                </li>
+
+                                <ul style = "margin-top: 5px;">
+                                    <li> Incluyen topologías como matrices cruzadas (crossbar) o redes multietapa (MIN, como Omega o Clos),
+                                         ofreciendo mayor ancho de banda simultáneo a cambio de mayor complejidad de hardware y costo.
+                                    </li>
+                                </ul>
+                            </ul>
+                        </div>
+                      </section>
+
+                      <!-- 4.4 -->
+                       <section id = "4-4">
+                        <h2> 4.4 Sistema de memoria distribuida multicomputadoras </h2>
+                        <div class = " content-card">
+                            <p>
+                                Una <strong style = "color: #3e5fa6;"> multicomputadora de memoria distribuida </strong> está formada por múltiples nodos de cómputo 
+                                (cada uno con su propio procesador y memoria local) conectados mediante una red de comunicación.
+                            </p>
+
+                            <div class = "diagram-container">
+                                <img src = "../assets/img/unidad 4/sistema-memoria-distribuida.jpg" alt = "Sistema de memoria">
+                                <figcaption> Figura 4.7: Sistema de memoria distribuida. </figcaption>
+                            </div>
+
+                            <ul class = "custom-bullet-list">
+                                <li><strong> Paso de mensajes: </strong></li>
+                                <p>
+                                    Como un nodo no lee directamente la memoria física de otro, la comunicación y sincronización 
+                                    se realizan enviando y recibiendo mensajes (por ejemplo, mediante bibliotecas como MPI o protocolos 
+                                    de red).
+                                </p>
+
+                                <li><strong> Ventajas: </strong></li>
+                                <p>
+                                    Escala con mayor facilidad a decenas, cientos o miles de nodos sin depender de un bus de memoria
+                                    centralizado y permite aislar mejor los fallos entre nodos.
+                                </p>
+
+                                <li><strong> Retos: </strong></li>
+                                <p>
+                                    Repartir los datos y minimizar la latencia de red exige un diseño más cuidadoso del algoritmo 
+                                    y del particionamiento de tareas.
+                                </p>
+                            </ul>
+                        </div>
+                       </section>
+
+                       <!-- 4.4.1 -->
+                        <section id = "4-4-1">
+                            <h2> 4.4.1 Redes de interconexión estáticas </h2>
+                            <div class = "content-card">
+                                <p>
+                                    Las <strong style = "color: #3e5fa6;"> redes de interconexión estáticas </strong> emplean enlaces directos y fijos entre nodos vecinos 
+                                    según una topología geométrica definida; los mensajes viajan de un nodo a otro hasta llegar 
+                                    a su destino (enrutamiento).
+                                </p>
+
+                                <ul class = "custom-bullet-list">
+                                    <li><strong> Topologías habituales: </strong></li>
+                                    <ul style = "margin-top: 5px;">
+                                        <li> Lineal/anillo: Cada nodo se conecta con sus vecinos inmediatos; bajo costo, pero 
+                                            mayor distancia promedio entre nodos lejanos.
+                                        </li>
+
+                                        <li> Malla y Toro: Nodos dispuestos en cuadrículas 2D o 3D; el toro añade enlaces envolventes 
+                                            que reducen diámetro y equilibran tráfico.
+                                        </li>
+
+                                        <li> Hipercubo: Los nodos se conectan según diferencias de un bit en su dirección binaria, 
+                                            logrando rutas cortas y buena redundancia a costa de más enlaces por nodo.
+                                        </li>
+                                    </ul>
+
+                                    <li><strong> Criterios de evaluación: </strong></li>
+                                    <p>
+                                        Se comparan por diámetro de red, grado del nodo (número de enlaces), ancho de banda 
+                                        de bisección, costo y tolerancia a fallos.
+                                    </p>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <!-- 4.5 -->
+                         <section id = "4-5">
+                            <h2> 4.5 Casos para estudios </h2>
+                            <div class = "content-card">
+                                <p>
+                                    Analizar <strong style = "color: #3e5fa6;"> casos de estudio </strong> permite ver cómo se 
+                                    combinan estos conceptos en sistemas reales según el problema a resolver:
+                                </p>
+
+                                <ul class = "custom-bullet-list">
+                                    <li><strong> Procesadores multinúcleo de propósito general (x86/ARM): </strong></li>
+                                    <p>
+                                        Combinan ejecución secuencial optimizada por núcleo con paralelismo de hilos (MIMD), 
+                                        vectores (SIMD) y jerarquía de cachés compartidas para aplicaciones de escritorio, móviles 
+                                        y servidores.
+                                    </p>
+
+                                    <li><strong> GPUs (Unidades de Procesamiento Gráfico): </strong></li>
+                                    <p>
+                                        Arquitecturas masivamente paralelas orientadas a SIMT/SIMD con miles de núcleos sencillos 
+                                        para gráficos 3D, cómputo científico y entrenamiento/inferencia de modelos.
+                                    </p>
+
+                                    <li><strong> Clústeres y supercomputadoras: </strong></li>
+                                    <p>
+                                        Conjuntos de nodos de memoria distribuida interconectados por redes de alta velocidad y 
+                                        baja latencia para simulación meteorológica, dinámica de fluidos o análisis a gran escala.
+                                    </p>
+                                </ul>
+                            </div>
+                         </section>
