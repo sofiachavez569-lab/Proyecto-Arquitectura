@@ -7,9 +7,8 @@
 
         <link href = "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel = "stylesheet">
         <link rel = "stylesheet" href = "assets/css/estilos.css">
-
     </head>
-    <body>
+    <body id = "top">
 
         <!-- Menu de Navegacion Superior --> 
          <header>
@@ -19,6 +18,7 @@
                     <li><a href = "index.html" class = "active"> Inicio </a></li>
                     <li><a href = "#unidades"> Unidades </a></li>
                     <li><a href = "#practicas"> Prácticas </a></li>
+                    <li><a href = "#trabajos"> Trabajos </a></li>
                 </ul>
             </nav>
          </header>
@@ -28,6 +28,12 @@
             <div class = "hero-content">
                 <h1> Arquitectura de computadoras </h1>
                 <p class = "subtitle"> Proyecto Final. Semestre Agosto - Diciembre 2026 </p>
+                <p class = "author"><strong> Autora: </strong> Sofia Ledezma Chávez </p>
+                <p class="institution">
+                    <a href="https://saltillo.tecnm.mx" target="_blank" rel="noopener noreferrer">
+                        Instituto Tecnológico de Saltillo
+                    </a>
+                </p>
                 <p class = "description"> 
                     Sitio web académico creado para documentar la teoría de las unidades y
                     el desarrollo de las prácticas de laboratorio.
@@ -36,11 +42,12 @@
                 <div class = "btn-container">
                     <a href = "#unidades" class = "btn btn-primary"> Ver Unidades </a>
                     <a href = "#practicas" class = "btn btn-secondary"> Ver Prácticas </a>
+                    <a href = "#trabajos" class = "btn btn-third"> Ver Trabajos </a>
                 </div>
             </div>
           </section>
 
-          <!-- Contenedor Principal de Unidades y Practicas -->
+          <!-- Contenedor Principal de Unidades, Practicas y Trabajos -->
            <main class = "container">
 
             <!-- Seccion unidades -->
@@ -64,6 +71,12 @@
                         <p> Arquitectura de Computadoras </p>
                         <a href = "unidades/unidad3.html" class = "card-link"> Leer Teoría &rarr; </a>
                     </div>
+
+                    <div class = "card">
+                        <h3> Unidad 4 </h3>
+                        <p> Procesamiento Paralelo </p>
+                        <a href = "unidades/unidad4.html" class = "card-link"> Leer Teoría &rarr; </a>
+                    </div>
                 </div>
              </section>
 
@@ -82,8 +95,55 @@
                             <p> Reporte de la Práctica 2. Haga clic para abrir el archivo. </p>
                             <a href = "practicas/Practica 2.pdf" target = "_blank" class = "card-link"> Abrid PDF &rarr; </a>
                         </div>
+
+                        <div class = "card practice-card">
+                            <h3> Práctica 3 </h3>
+                            <p> Reporte de la Práctica 3. Haga clic para abrir el archivo. </p>
+                            <a href = "practicas/Practica 3.pdf" target = "_blank" class = "card-link"> Abrid PDF &rarr; </a>
+                        </div>
+
+                        <div class = "card practice-card">
+                            <h3> Práctica 4 </h3>
+                            <p> Reporte de la Práctica 4. Haga clic para abrir el archivo. </p>
+                            <a href = "practicas/Practica 4.pdf" target = "_blank" class = "card-link"> Abrid PDF &rarr; </a>
+                        </div>
                     </div>
                 </section>
+
+                <!-- Seccion Trabajos -->
+                <section class = "section-group" id = "trabajos">
+                    <h2> Trabajos </h2>
+                    <div class = "grid">
+                        <div class = "card trabajos-card">
+                            <h3> Trabajo 1 </h3>
+                            <p> Procesadores Intel y AMD </p>
+                            <a href = "trabajos/Procesadores Intel y AMD.pdf" target = "_blank" class = "card-link"> Abrir PDF &rarr; </a>
+                        </div>
+
+                        <div class = "card trabajos-card">
+                            <h3> Trabajo 2 </h3>
+                            <p> Memorias RAM </p>
+                            <a href =  "trabajos/Memorias RAM.pdf" traget = "_blank" class = "card-link"> Abrir PDF &rarr; </a>
+                        </div>
+
+                        <div class = "card trabajos-card">
+                            <h3> Trabajo 3 </h3>
+                            <p> Gamas de equipo de computo </p>
+                            <a href = "trabajos/Gama equipos de computo.pdf" target = "_blank" class = "card-link"> Abrir PDF &rarr; </a>
+                        </div>
+
+                        <div class = "card trabajos-card">
+                            <h3> Trabajo 4 </h3>
+                            <p> Diseño de equipos </p>
+                            <a href = "trabajos/Diseño de Equipos.pdf" target = "_blank" class = "card-link"> Abrir PDF &rarr; </a>
+                        </div>
+
+                        <div class = "card trabajos-card">
+                            <h3> Trabajo 5 </h3>
+                            <p> Cotización de equipos </p>
+                            <a href = "trabajos/Cotizacion.pdf" target = "_blank" class = "card-link"> Abrir PDF &rarr; </a>
+                        </div>
+                    </div>
               </main>
 
               <!-- Pie de página -->
